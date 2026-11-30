@@ -1,6 +1,6 @@
 // Catálogo único de telas: dele saem as capturas, o TELAS.md, o manifest.json e o prototipo.json.
 // Só entra aqui o que existe no front (frontend/src/App.tsx) e no docs/ux/INVENTARIO.md.
-import { CLIENTE, aguardaTexto, catalogoPronto, abrirSeletorCliente, settle } from './steps.mjs';
+import { CLIENTE, aguardaTexto, catalogoPronto, abrirSeletorCliente, settle, waitCanvas } from './steps.mjs';
 
 export const SECOES = {
   s05: '05 Catálogo e Telas principais',
@@ -48,8 +48,8 @@ const mobile = (s) => ({ ...s, viewport: 'mobile' });
 
 const botao = (page, nome) => page.getByRole('button', { name: nome, exact: true });
 const abrirLivroNoCatalogo = async (page, titulo) => {
-  await page.getByRole('button', { name: new RegExp(titulo) }).first().click();
-  await page.getByRole('dialog').waitFor();
+  await page.getByRole('button', { name: new RegExp(titulo) }).first().click({ timeout: 60_000 });
+  await page.getByRole('dialog').waitFor({ timeout: 60_000 });
   await page.waitForTimeout(1500);
   await page.clock.runFor(3000);
 };
@@ -74,8 +74,8 @@ export const SCREENS = [
   tela('05-10', SECOES.s05, 'Minhas reservas', 'lista com status', '/my-reservations', 'Abrir /my-reservations com cliente Marina.', { cliente: MARINA, esperar: 'Padrões de Projeto' }),
   tela('05-11', SECOES.s05, 'Minhas multas', 'multa pendente e paga', '/my-fines', 'Abrir /my-fines com cliente Marina.', { cliente: MARINA, esperar: 'em multas pendentes' }),
   tela('05-12', SECOES.s05, 'Minhas compras', 'lista com status', '/my-purchases', 'Abrir /my-purchases com cliente Marina (compras Paga, Pendente e Cancelada).', { cliente: MARINA, esperar: 'Hábitos Atômicos' }),
-  tela('05-13', SECOES.s05, 'Minha conta', 'padrão', '/my-account', 'Abrir /my-account com cliente Marina.', { cliente: MARINA, esperar: 'Minha conta' }),
-  tela('05-14', SECOES.s05, 'Estante 3D', 'modo 3D', '/shelf-3d', 'Abrir /shelf-3d (modo 3D é o padrão).', { cliente: CARLOS, canvas: true, esperar: 'Pipeline de renderização' }),
+  tela('05-13', SECOES.s05, 'Minha conta', 'padrão', '/my-account', 'Abrir /my-account com cliente Marina.', { cliente: MARINA, esperar: (p) => p.getByRole('heading', { name: 'Minha conta' }).waitFor({ timeout: 60_000 }) }),
+  tela('05-14', SECOES.s05, 'Estante 3D', 'modo 3D', '/shelf-3d', 'Abrir /shelf-3d (modo 3D é o padrão).', { cliente: CARLOS, esperar: 'Pipeline de renderização', depois: (p) => waitCanvas(p) }),
   tela('05-15', SECOES.s05, 'Estante 3D', 'modo 2D', '/shelf-3d', 'Em /shelf-3d clicar em "2D".', { cliente: CARLOS, esperar: 'Pipeline de renderização', depois: async (p) => { await botao(p, '2D').click(); await p.waitForSelector('canvas'); await settle(p, 1500); } }),
   tela('05-16', SECOES.s05, 'Cover Studio', 'padrão', '/cover-studio', 'Abrir /cover-studio.', { cliente: CARLOS, esperar: 'Cover Studio', depois: async (p) => { await p.waitForSelector('canvas'); await settle(p, 2500); } }),
   tela('05-17', SECOES.s05, 'Admin: Dashboard', 'padrão (estoque crítico e alertas)', '/adm', 'Abrir /adm (back-office, sem login).', { esperar: 'Estoque crítico' }),
@@ -152,7 +152,7 @@ export const SCREENS = [
   mobile(tela('08-06', SECOES.s08, 'Minhas reservas', 'lista com status', '/my-reservations', 'Abrir /my-reservations em 390x844.', { cliente: MARINA, esperar: 'Padrões de Projeto' })),
   mobile(tela('08-07', SECOES.s08, 'Minhas multas', 'multa pendente e paga', '/my-fines', 'Abrir /my-fines em 390x844.', { cliente: MARINA, esperar: 'em multas pendentes' })),
   mobile(tela('08-08', SECOES.s08, 'Minhas compras', 'lista com status', '/my-purchases', 'Abrir /my-purchases em 390x844.', { cliente: MARINA, esperar: 'Hábitos Atômicos' })),
-  mobile(tela('08-09', SECOES.s08, 'Minha conta', 'padrão', '/my-account', 'Abrir /my-account em 390x844.', { cliente: MARINA, esperar: 'Minha conta' })),
+  mobile(tela('08-09', SECOES.s08, 'Minha conta', 'padrão', '/my-account', 'Abrir /my-account em 390x844.', { cliente: MARINA, esperar: (p) => p.getByRole('heading', { name: 'Minha conta' }).waitFor({ timeout: 60_000 }) })),
   mobile(tela('08-10', SECOES.s08, 'Catálogo', 'erro da API com "Tentar novamente"', base, 'GET /books responde 500 em 390x844.', { cliente: CARLOS, cenario: falha('GET /books', 500, 'Erro interno do servidor'), esperar: 'Tentar novamente' })),
   mobile(tela('08-11', SECOES.s08, 'Admin: Dashboard', 'padrão', '/adm', 'Abrir /adm em 390x844 (menu vira botão "Abrir menu").', { esperar: 'Estoque crítico' })),
   mobile(tela('08-12', SECOES.s08, 'Admin: Livros', 'lista', '/adm/books', 'Abrir /adm/books em 390x844.', { esperar: 'Código Limpo' })),

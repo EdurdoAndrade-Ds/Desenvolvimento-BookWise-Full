@@ -131,6 +131,6 @@ export async function serializePage(page, title) {
 export async function saveScreen(page, { pngPath, htmlPath, title, fullPage, clip }) {
   fs.mkdirSync(path.dirname(pngPath), { recursive: true });
   fs.mkdirSync(path.dirname(htmlPath), { recursive: true });
-  await page.screenshot({ path: pngPath, fullPage, ...(clip ? { clip } : {}) });
+  await page.screenshot({ path: pngPath, fullPage, timeout: 120_000, ...(clip ? { clip } : {}) });
   fs.writeFileSync(htmlPath, await serializePage(page, title));
 }

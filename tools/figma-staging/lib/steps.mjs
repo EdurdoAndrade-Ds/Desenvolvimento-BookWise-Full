@@ -14,7 +14,7 @@ export async function settle(page, ms = 800) {
 
 /** Espera o canvas WebGL existir e avança quadros de forma determinística. */
 export async function waitCanvas(page) {
-  await page.waitForSelector('canvas', { timeout: 20_000 });
+  await page.waitForSelector('canvas', { timeout: 60_000 });
   await page.waitForTimeout(1500);
   await tick(page, 3000);
 }
@@ -22,12 +22,12 @@ export async function waitCanvas(page) {
 export const h = { settle, waitCanvas, tick };
 
 export async function catalogoPronto(page) {
-  await page.getByRole('heading', { name: 'Populares', exact: true }).waitFor({ timeout: 20_000 });
+  await page.getByRole('heading', { name: 'Populares', exact: true }).waitFor({ timeout: 60_000 });
   await waitCanvas(page);
 }
 
 export const aguardaTexto = (page, texto) =>
-  page.getByText(texto, { exact: false }).first().waitFor({ timeout: 20_000 });
+  page.getByText(texto, { exact: false }).first().waitFor({ timeout: 60_000 });
 
 /** Abre o seletor "Navegando como" como lista (a lista nativa não aparece em captura). */
 export async function abrirSeletorCliente(page) {
