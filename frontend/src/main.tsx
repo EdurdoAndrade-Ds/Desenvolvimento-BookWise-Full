@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { FeedbackProvider } from './feedback/FeedbackProvider';
+import '@fontsource-variable/dm-sans';
 import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
