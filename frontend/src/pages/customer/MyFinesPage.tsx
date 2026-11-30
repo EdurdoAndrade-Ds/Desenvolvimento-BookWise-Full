@@ -1,23 +1,35 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { Fine } from '../../types/api';
 import { finesService } from '../../services/finesService';
 import { ApiError } from '../../services/http';
 import { formatCurrency, formatDate } from '../../lib/format';
 import { useCurrentCustomer } from '../../context/useCurrentCustomer';
+import {
+  CustomerPage,
+  CustomerPrompt,
+  EmptyMessage,
+  ErrorMessage,
+  ListSkeleton,
+} from '../../components/CustomerPageParts';
 import { FINE_STATUS_LABELS, FINE_STATUS_STYLES } from '../../lib/fineStatus';
 
 export default function MyFinesPage() {
   const { customer } = useCurrentCustomer();
   const [items, setItems] = useState<Fine[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     if (!customer) return;
+    setLoading(true);
+    setError(null);
     try {
       const data = await finesService.list({ userId: customer.id, size: 100 });
       setItems(data.content);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Não foi possível carregar suas multas.');
+    } finally {
+      setLoading(false);
     }
   }, [customer]);
 
@@ -39,14 +51,21 @@ export default function MyFinesPage() {
   if (!customer) {
     return (
       <CustomerPage title="Minhas multas">
-        <CustomerPrompt />
+        <CustomerPrompt message="Selecione um cliente no cabeçalho para visualizar suas multas." />
       </CustomerPage>
     );
   }
   if (error) {
     return (
       <CustomerPage title="Minhas multas">
-        <ErrorMessage message={error} />
+        <ErrorMessage message={error} onRetry={load} />
+      </CustomerPage>
+    );
+  }
+  if (loading) {
+    return (
+      <CustomerPage title="Minhas multas">
+        <ListSkeleton />
       </CustomerPage>
     );
   }
@@ -96,32 +115,5 @@ export default function MyFinesPage() {
         ))}
       </div>
     </CustomerPage>
-  );
-}
-
-function CustomerPage({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{title}</h1>
-      {children}
-    </div>
-  );
-}
-
-function CustomerPrompt() {
-  return (
-    <p className="text-sm text-slate-500">
-      Selecione um cliente no cabeçalho para visualizar suas multas.
-    </p>
-  );
-}
-
-function ErrorMessage({ message }: { message: string }) {
-  return <p className="rounded-xl bg-red-50 p-4 text-red-700">{message}</p>;
-}
-
-function EmptyMessage({ message }: { message: string }) {
-  return (
-    <p className="rounded-xl border border-dashed p-10 text-center text-slate-500">{message}</p>
   );
 }
