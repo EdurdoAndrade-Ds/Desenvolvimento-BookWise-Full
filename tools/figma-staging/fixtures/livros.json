@@ -1,0 +1,224 @@
+[
+  {
+    "id": 1,
+    "title": "Código Limpo",
+    "author": "Robert C. Martin",
+    "isbn": "9788576082675",
+    "genre": "Tecnologia",
+    "publishedYear": 2009,
+    "format": "PHYSICAL",
+    "price": 89.9,
+    "stock": 8,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Tecnologia"
+      }
+    ],
+    "createdAt": "2026-02-11T10:00:00"
+  },
+  {
+    "id": 2,
+    "title": "Domain-Driven Design",
+    "author": "Eric Evans",
+    "isbn": "9788550800653",
+    "genre": "Tecnologia",
+    "publishedYear": 2016,
+    "format": "PHYSICAL",
+    "price": 139,
+    "stock": 2,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Tecnologia"
+      }
+    ],
+    "createdAt": "2026-03-12T10:00:00"
+  },
+  {
+    "id": 3,
+    "title": "Padrões de Projeto",
+    "author": "Erich Gamma",
+    "isbn": "9788573076103",
+    "genre": "Tecnologia",
+    "publishedYear": 2000,
+    "format": "PHYSICAL",
+    "price": 119.9,
+    "stock": 0,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Tecnologia"
+      }
+    ],
+    "createdAt": "2026-04-13T10:00:00"
+  },
+  {
+    "id": 4,
+    "title": "Dom Casmurro",
+    "author": "Machado de Assis",
+    "isbn": "9788535911664",
+    "genre": "Romance",
+    "publishedYear": 1899,
+    "format": "PHYSICAL",
+    "price": 39.9,
+    "stock": 12,
+    "categories": [
+      {
+        "id": 2,
+        "name": "Romance"
+      },
+      {
+        "id": 4,
+        "name": "Clássicos"
+      }
+    ],
+    "createdAt": "2026-05-14T10:00:00"
+  },
+  {
+    "id": 5,
+    "title": "Memórias Póstumas de Brás Cubas",
+    "author": "Machado de Assis",
+    "isbn": "9788535910469",
+    "genre": "Romance",
+    "publishedYear": 1881,
+    "format": "DIGITAL",
+    "price": 24.9,
+    "categories": [
+      {
+        "id": 2,
+        "name": "Romance"
+      },
+      {
+        "id": 4,
+        "name": "Clássicos"
+      }
+    ],
+    "createdAt": "2026-06-15T10:00:00"
+  },
+  {
+    "id": 6,
+    "title": "Duna",
+    "author": "Frank Herbert",
+    "isbn": "9788576573135",
+    "genre": "Ficção científica",
+    "publishedYear": 1965,
+    "format": "PHYSICAL",
+    "price": 99.9,
+    "stock": 1,
+    "categories": [
+      {
+        "id": 3,
+        "name": "Ficção científica"
+      }
+    ],
+    "createdAt": "2026-07-16T10:00:00"
+  },
+  {
+    "id": 7,
+    "title": "Fundação",
+    "author": "Isaac Asimov",
+    "isbn": "9788576572008",
+    "genre": "Ficção científica",
+    "publishedYear": 1951,
+    "format": "PHYSICAL",
+    "price": 64.9,
+    "stock": 5,
+    "categories": [
+      {
+        "id": 3,
+        "name": "Ficção científica"
+      }
+    ],
+    "createdAt": "2026-08-17T10:00:00"
+  },
+  {
+    "id": 8,
+    "title": "O Alienista",
+    "author": "Machado de Assis",
+    "isbn": "9788572326971",
+    "genre": "Clássicos",
+    "publishedYear": 1882,
+    "format": "DIGITAL",
+    "price": 19.9,
+    "categories": [
+      {
+        "id": 4,
+        "name": "Clássicos"
+      }
+    ],
+    "createdAt": "2026-09-18T10:00:00"
+  },
+  {
+    "id": 9,
+    "title": "Grande Sertão: Veredas",
+    "author": "João Guimarães Rosa",
+    "isbn": "9788525422115",
+    "genre": "Clássicos",
+    "publishedYear": 1956,
+    "format": "PHYSICAL",
+    "price": 79.9,
+    "stock": 3,
+    "categories": [
+      {
+        "id": 4,
+        "name": "Clássicos"
+      }
+    ],
+    "createdAt": "2026-01-10T10:00:00"
+  },
+  {
+    "id": 10,
+    "title": "Hábitos Atômicos",
+    "author": "James Clear",
+    "isbn": "9788550807566",
+    "genre": "Negócios",
+    "publishedYear": 2019,
+    "format": "PHYSICAL",
+    "price": 59.9,
+    "stock": 9,
+    "categories": [
+      {
+        "id": 5,
+        "name": "Negócios"
+      }
+    ],
+    "createdAt": "2026-02-11T10:00:00"
+  },
+  {
+    "id": 11,
+    "title": "Refatoração",
+    "author": "Martin Fowler",
+    "isbn": "9788575228135",
+    "genre": "Tecnologia",
+    "publishedYear": 2019,
+    "format": "PHYSICAL",
+    "price": 149,
+    "stock": 0,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Tecnologia"
+      }
+    ],
+    "createdAt": "2026-03-12T10:00:00"
+  },
+  {
+    "id": 12,
+    "title": "A Hora da Estrela",
+    "author": "Clarice Lispector",
+    "isbn": "9788532511010",
+    "genre": "Romance",
+    "publishedYear": 1977,
+    "format": "PHYSICAL",
+    "price": 44.9,
+    "stock": 6,
+    "categories": [
+      {
+        "id": 2,
+        "name": "Romance"
+      }
+    ],
+    "createdAt": "2026-04-13T10:00:00"
+  }
+]
