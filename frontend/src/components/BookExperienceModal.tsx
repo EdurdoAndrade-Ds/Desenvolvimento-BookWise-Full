@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import type { Book } from '../types/api';
 import BookViewer3D from './graphics/BookViewer3D';
@@ -6,6 +7,7 @@ import BookCover from './BookCover';
 import { formatBookFormat, formatCurrency } from '../lib/format';
 import { isWebGLAvailable } from '../lib/webgl';
 import { loansService } from '../services/loansService';
+import { finesService } from '../services/finesService';
 import { reservationsService } from '../services/reservationsService';
 import { salesService } from '../services/salesService';
 import { describeActionError } from '../lib/apiMessages';
@@ -39,6 +41,17 @@ export default function BookExperienceModal({
   const [success, setSuccess] = useState<string | null>(null);
   const { customer } = useCurrentCustomer();
   const webglAvailable = isWebGLAvailable();
+  const [hasPendingFine, setHasPendingFine] = useState(false);
+
+  // Multa pendente bloqueia novos emprestimos: avisa antes da tentativa.
+  useEffect(() => {
+    setHasPendingFine(false);
+    if (!customer) return;
+    finesService
+      .list({ userId: customer.id, size: 100 })
+      .then((page) => setHasPendingFine(page.content.some((f) => f.paymentStatus === 'PENDING')))
+      .catch(() => setHasPendingFine(false));
+  }, [customer]);
 
   useEffect(() => {
     setCoverOpen(false);
@@ -183,7 +196,8 @@ export default function BookExperienceModal({
               </p>
               <button
                 type="button"
-                disabled={!inStock || busy !== null}
+                disabled={!inStock || hasPendingFine || busy !== null}
+                aria-describedby={hasPendingFine ? 'loan-blocked-reason' : undefined}
                 onClick={() => void runAction('borrow')}
                 className="mt-4 inline-flex w-full items-center justify-center whitespace-nowrap rounded-md border border-[#d5ccbd] px-2 py-2.5 text-[0.8rem] font-semibold text-[#1d1b18] hover:bg-[#ece7dd] disabled:cursor-not-allowed disabled:opacity-40 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800"
               >
@@ -219,6 +233,18 @@ export default function BookExperienceModal({
             </div>
           </div>
 
+          {hasPendingFine ? (
+            <p
+              id="loan-blocked-reason"
+              className="mt-5 rounded-md border border-amber-600 bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+            >
+              Empréstimo bloqueado: você tem multa pendente.{' '}
+              <Link to="/my-fines" className="font-semibold underline">
+                Ver minhas multas
+              </Link>
+            </p>
+          ) : null}
+
           {error ? (
             <p className="mt-5 rounded-md bg-[#f6e7e2] px-3 py-2 text-xs text-[#8a3a27] dark:bg-red-950/40 dark:text-red-300">
               {error}
@@ -234,7 +260,11 @@ export default function BookExperienceModal({
             <span
               className={`h-2 w-2 rounded-full ${inStock ? 'bg-emerald-600' : 'bg-[#c08457]'}`}
             />
-            {inStock ? 'Disponível para empréstimo e compra' : 'Sem exemplares disponíveis'}
+            {!inStock
+              ? 'Sem exemplares disponíveis'
+              : hasPendingFine
+                ? 'Disponível para compra; empréstimo bloqueado por multa'
+                : 'Disponível para empréstimo e compra'}
           </p>
         </aside>
       </div>
