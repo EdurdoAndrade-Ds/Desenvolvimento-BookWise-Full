@@ -1,0 +1,143 @@
+{
+  "summary": {
+    "totalBooks": 12,
+    "physicalStock": 46,
+    "lowStockBooks": 4,
+    "totalUsers": 5,
+    "activeLoans": 4,
+    "overdueLoans": 2,
+    "monthSalesTotal": 1284.7,
+    "pendingFines": 2,
+    "pendingFinesTotal": 22,
+    "activeReservations": 2
+  },
+  "topBooks": [
+    {
+      "bookId": 1,
+      "title": "Código Limpo",
+      "author": "Robert C. Martin",
+      "loanCount": 18,
+      "unitsLoaned": 18,
+      "openLoans": 3
+    },
+    {
+      "bookId": 2,
+      "title": "Domain-Driven Design",
+      "author": "Eric Evans",
+      "loanCount": 15,
+      "unitsLoaned": 15,
+      "openLoans": 2
+    },
+    {
+      "bookId": 3,
+      "title": "Padrões de Projeto",
+      "author": "Erich Gamma",
+      "loanCount": 12,
+      "unitsLoaned": 12,
+      "openLoans": 1
+    },
+    {
+      "bookId": 4,
+      "title": "Dom Casmurro",
+      "author": "Machado de Assis",
+      "loanCount": 9,
+      "unitsLoaned": 9,
+      "openLoans": 3
+    },
+    {
+      "bookId": 5,
+      "title": "Memórias Póstumas de Brás Cubas",
+      "author": "Machado de Assis",
+      "loanCount": 6,
+      "unitsLoaned": 6,
+      "openLoans": 2
+    }
+  ],
+  "loansByMonth": [
+    {
+      "month": "2026-05",
+      "total": 12,
+      "returned": 10,
+      "overdue": 1
+    },
+    {
+      "month": "2026-06",
+      "total": 19,
+      "returned": 13,
+      "overdue": 2
+    },
+    {
+      "month": "2026-07",
+      "total": 18,
+      "returned": 16,
+      "overdue": 3
+    },
+    {
+      "month": "2026-08",
+      "total": 25,
+      "returned": 19,
+      "overdue": 1
+    },
+    {
+      "month": "2026-09",
+      "total": 24,
+      "returned": 22,
+      "overdue": 2
+    },
+    {
+      "month": "2026-10",
+      "total": 31,
+      "returned": 25,
+      "overdue": 3
+    },
+    {
+      "month": "2026-11",
+      "total": 30,
+      "returned": 28,
+      "overdue": 1
+    }
+  ],
+  "lowStock": [
+    {
+      "bookId": 2,
+      "title": "Domain-Driven Design",
+      "author": "Eric Evans",
+      "stock": 2,
+      "unitsOnLoan": 2,
+      "activeReservations": 0
+    },
+    {
+      "bookId": 3,
+      "title": "Padrões de Projeto",
+      "author": "Erich Gamma",
+      "stock": 0,
+      "unitsOnLoan": 2,
+      "activeReservations": 1
+    },
+    {
+      "bookId": 6,
+      "title": "Duna",
+      "author": "Frank Herbert",
+      "stock": 1,
+      "unitsOnLoan": 2,
+      "activeReservations": 0
+    },
+    {
+      "bookId": 9,
+      "title": "Grande Sertão: Veredas",
+      "author": "João Guimarães Rosa",
+      "stock": 3,
+      "unitsOnLoan": 2,
+      "activeReservations": 0
+    },
+    {
+      "bookId": 11,
+      "title": "Refatoração",
+      "author": "Martin Fowler",
+      "stock": 0,
+      "unitsOnLoan": 2,
+      "activeReservations": 1
+    }
+  ],
+  "topBorrowers": []
+}

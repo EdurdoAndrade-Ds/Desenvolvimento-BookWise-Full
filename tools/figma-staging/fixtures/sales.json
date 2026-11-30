@@ -1,0 +1,76 @@
+[
+  {
+    "id": 401,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 10,
+        "bookTitle": "Hábitos Atômicos",
+        "quantity": 1,
+        "unitPrice": 59.9
+      }
+    ],
+    "paymentMethod": "Portal",
+    "saleDate": "2026-11-22",
+    "totalPrice": 59.9,
+    "status": "PAID"
+  },
+  {
+    "id": 402,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 5,
+        "bookTitle": "Memórias Póstumas de Brás Cubas",
+        "quantity": 1,
+        "unitPrice": 24.9
+      },
+      {
+        "bookId": 8,
+        "bookTitle": "O Alienista",
+        "quantity": 1,
+        "unitPrice": 19.9
+      }
+    ],
+    "paymentMethod": "Portal",
+    "saleDate": "2026-11-29",
+    "totalPrice": 44.8,
+    "status": "PENDING"
+  },
+  {
+    "id": 403,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 12,
+        "bookTitle": "A Hora da Estrela",
+        "quantity": 1,
+        "unitPrice": 44.9
+      }
+    ],
+    "paymentMethod": "Portal",
+    "saleDate": "2026-10-26",
+    "totalPrice": 44.9,
+    "status": "CANCELLED"
+  },
+  {
+    "id": 404,
+    "userId": 3,
+    "userName": "Carlos Pereira",
+    "items": [
+      {
+        "bookId": 4,
+        "bookTitle": "Dom Casmurro",
+        "quantity": 1,
+        "unitPrice": 39.9
+      }
+    ],
+    "paymentMethod": "Portal",
+    "saleDate": "2026-11-25",
+    "totalPrice": 39.9,
+    "status": "PAID"
+  }
+]
