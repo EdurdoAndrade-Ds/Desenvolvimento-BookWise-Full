@@ -134,8 +134,17 @@ export default function CatalogPage() {
           </button>
         </div>
       ) : loading ? (
-        <div className="py-16 text-center text-slate-500 dark:text-slate-400">
-          Carregando catálogo...
+        <div
+          role="status"
+          aria-label="Carregando catálogo"
+          className="grid grid-cols-2 gap-5 sm:grid-cols-4"
+        >
+          {Array.from({ length: 8 }, (_, index) => (
+            <div
+              key={index}
+              className="h-56 animate-pulse rounded-2xl bg-cream-200 dark:bg-slate-800"
+            />
+          ))}
         </div>
       ) : visibleBooks?.length ? (
         <>
