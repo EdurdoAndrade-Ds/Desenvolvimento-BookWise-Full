@@ -173,6 +173,18 @@ export default function BookDetailPage() {
               ISBN: {book.isbn} · {book.publishedYear ?? 'Ano não informado'} ·{' '}
               {book.format === 'PHYSICAL' ? 'Físico' : 'Digital'}
             </p>
+            {book.categories && book.categories.length > 0 && (
+              <ul aria-label="Categorias" className="mt-4 flex flex-wrap gap-2">
+                {book.categories.map((category) => (
+                  <li
+                    key={category.id}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                  >
+                    {category.name}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="mt-auto pt-8">
