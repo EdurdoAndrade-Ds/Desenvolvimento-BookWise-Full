@@ -1,0 +1,237 @@
+[
+  {
+    "de": "05-01",
+    "gatilho": "Clicar no card de um livro (abre a experiência do livro, sem mudar de rota)",
+    "para": "06-02"
+  },
+  {
+    "de": "06-02",
+    "gatilho": "Fechar ou Esc",
+    "para": "05-01"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Digitar na busca e/ou clicar no chip de categoria",
+    "para": "06-01"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Busca sem resultado",
+    "para": "07-03"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Trocar o cliente no seletor \"Navegando como…\"",
+    "para": "06-06"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Empréstimos",
+    "para": "05-03"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Reservas",
+    "para": "05-04"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Compras",
+    "para": "05-06"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Multas",
+    "para": "05-05"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Estante 3D",
+    "para": "05-08"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Sidebar: ícone Cover Studio",
+    "para": "05-09"
+  },
+  {
+    "de": "05-01",
+    "gatilho": "Avatar ou link \"Minha conta\"",
+    "para": "05-07"
+  },
+  {
+    "de": "05-07",
+    "gatilho": "Link \"Meus empréstimos\"",
+    "para": "05-03"
+  },
+  {
+    "de": "05-07",
+    "gatilho": "Link \"Minhas reservas\"",
+    "para": "05-04"
+  },
+  {
+    "de": "05-07",
+    "gatilho": "Link \"Minhas compras\"",
+    "para": "05-06"
+  },
+  {
+    "de": "05-08",
+    "gatilho": "Botão \"2D\" no seletor Dimensão",
+    "para": "06-07"
+  },
+  {
+    "de": "05-08",
+    "gatilho": "Botão \"1D\" no seletor Dimensão",
+    "para": "06-08"
+  },
+  {
+    "de": "05-08",
+    "gatilho": "Breadcrumb \"Catálogo\"",
+    "para": "05-01"
+  },
+  {
+    "de": "05-09",
+    "gatilho": "Breadcrumb \"Catálogo\"",
+    "para": "05-01"
+  },
+  {
+    "de": "05-02",
+    "gatilho": "Clicar \"Emprestar\"",
+    "para": "06-03"
+  },
+  {
+    "de": "05-02",
+    "gatilho": "Clicar \"Reservar\"",
+    "para": "06-04"
+  },
+  {
+    "de": "05-02",
+    "gatilho": "Clicar \"Comprar\"",
+    "para": "06-05"
+  },
+  {
+    "de": "05-02",
+    "gatilho": "Emprestar com o limite de empréstimos atingido (409)",
+    "para": "07-09"
+  },
+  {
+    "de": "05-02",
+    "gatilho": "Abrir um livro sem estoque",
+    "para": "07-06"
+  },
+  {
+    "de": "07-07",
+    "gatilho": "Link \"Ver minhas multas\"",
+    "para": "05-05"
+  },
+  {
+    "de": "07-08",
+    "gatilho": "Link \"Voltar ao catálogo\"",
+    "para": "05-01"
+  },
+  {
+    "de": "05-04",
+    "gatilho": "Clicar \"Cancelar reserva\"",
+    "para": "06-09"
+  },
+  {
+    "de": "05-05",
+    "gatilho": "Clicar \"Pagar multa\"",
+    "para": "06-10"
+  },
+  {
+    "de": "05-03",
+    "gatilho": "GET /loans falha",
+    "para": "07-12"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Livros",
+    "para": "05-11"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Categorias",
+    "para": "05-12"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Empréstimos",
+    "para": "05-13"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Reservas",
+    "para": "05-14"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Vendas",
+    "para": "05-15"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Multas",
+    "para": "05-16"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Usuários",
+    "para": "05-17"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Sidebar do back-office: Configurações",
+    "para": "05-18"
+  },
+  {
+    "de": "05-11",
+    "gatilho": "Clicar \"Novo livro\"",
+    "para": "06-11"
+  },
+  {
+    "de": "05-11",
+    "gatilho": "Clicar \"Aplicar desconto\" ou o ícone \"Ajustar preço\"",
+    "para": "06-13"
+  },
+  {
+    "de": "06-13",
+    "gatilho": "Escolher escopo Categoria/Livro e filtros",
+    "para": "06-12"
+  },
+  {
+    "de": "06-13",
+    "gatilho": "Digitar percentual fora de 0,01–90",
+    "para": "07-23"
+  },
+  {
+    "de": "05-11",
+    "gatilho": "Clicar no ícone Remover",
+    "para": "06-14"
+  },
+  {
+    "de": "05-11",
+    "gatilho": "Clicar no ícone Editar e apagar o título",
+    "para": "07-22"
+  },
+  {
+    "de": "05-13",
+    "gatilho": "Clicar \"Devolver\"",
+    "para": "06-15"
+  },
+  {
+    "de": "05-13",
+    "gatilho": "Clicar \"Novo empréstimo\"",
+    "para": "06-16"
+  },
+  {
+    "de": "05-10",
+    "gatilho": "Relatório falha (500)",
+    "para": "07-18"
+  },
+  {
+    "de": "05-18",
+    "gatilho": "Escolher \"Sempre o tema escuro\"",
+    "para": "05-24"
+  }
+]
