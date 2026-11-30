@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { AlertTriangle, X } from 'lucide-react';
 import type { Book, Category } from '../types/api';
 import {
@@ -8,6 +8,7 @@ import {
 } from '../services/booksService';
 import { categoriesService } from '../services/categoriesService';
 import { ApiError } from '../services/http';
+import { formatCurrency } from '../lib/format';
 
 interface PriceAdjustmentModalProps {
   onClose: () => void;
@@ -30,6 +31,7 @@ export default function PriceAdjustmentModal({
   const [categories, setCategories] = useState<Category[]>([]);
   const [bookId, setBookId] = useState<number | ''>(book ? book.id : '');
   const [categoryId, setCategoryId] = useState<number | ''>('');
+  const [titleContains, setTitleContains] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
@@ -52,8 +54,24 @@ export default function PriceAdjustmentModal({
 
   const percentageError = validatePercentage(percentage);
   const showPercentageError = touched && percentageError !== null;
+  const titleFilter = titleContains.trim();
   /** Sem nenhum filtro o ajuste atinge todo o acervo. */
-  const affectsAll = scope === 'ALL';
+  const affectsAll = scope === 'ALL' && titleFilter === '';
+
+  // Previa calculada no cliente com os livros carregados (ate 200).
+  const matching = useMemo(
+    () =>
+      books.filter(
+        (item) =>
+          (scope !== 'BOOK' || (bookId !== '' && item.id === bookId)) &&
+          (scope !== 'CATEGORY' ||
+            (categoryId !== '' && item.categories?.some((c) => c.id === categoryId))) &&
+          (titleFilter === '' || item.title.toLowerCase().includes(titleFilter.toLowerCase())),
+      ),
+    [books, scope, bookId, categoryId, titleFilter],
+  );
+  const scopeIncomplete =
+    (scope === 'BOOK' && bookId === '') || (scope === 'CATEGORY' && categoryId === '');
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -76,6 +94,7 @@ export default function PriceAdjustmentModal({
         type,
         bookId: scope === 'BOOK' ? Number(bookId) : undefined,
         categoryId: scope === 'CATEGORY' ? Number(categoryId) : undefined,
+        titleContains: titleFilter || undefined,
       });
       onApplied(result);
       onClose();
@@ -195,6 +214,42 @@ export default function PriceAdjustmentModal({
                 ))}
               </select>
             </label>
+          )}
+
+          <label className="block">
+            <span className={labelClass}>Trecho do título (opcional)</span>
+            <input
+              value={titleContains}
+              onChange={(e) => setTitleContains(e.target.value)}
+              placeholder="Ex.: Java"
+              className={inputClass}
+            />
+          </label>
+
+          {!scopeIncomplete && (
+            <div
+              aria-live="polite"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-200"
+            >
+              <p className="font-medium">
+                Prévia: {matching.length} livro(s) no escopo
+                {books.length >= 200 ? ' (entre os 200 primeiros do acervo)' : ''}.
+              </p>
+              {factor !== null && matching.length > 0 && (
+                <ul className="mt-1 space-y-0.5 text-xs text-slate-600 dark:text-slate-300">
+                  {matching.slice(0, 3).map((item) => (
+                    <li key={item.id} className="flex justify-between gap-3">
+                      <span className="truncate">{item.title}</span>
+                      <span className="shrink-0 font-mono">
+                        {formatCurrency(item.price)} →{' '}
+                        {item.price === undefined ? '—' : formatCurrency(item.price * factor)}
+                      </span>
+                    </li>
+                  ))}
+                  {matching.length > 3 && <li>e mais {matching.length - 3}...</li>}
+                </ul>
+              )}
+            </div>
           )}
 
           {affectsAll && (
