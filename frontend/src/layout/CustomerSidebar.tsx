@@ -48,7 +48,7 @@ export default function CustomerSidebar() {
         <Link
           to="/my-account"
           title="Minha conta"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
         >
           {avatar ?? <UserCircle className="h-6 w-6" />}
         </Link>
@@ -62,7 +62,7 @@ export default function CustomerSidebar() {
               aria-label={label}
               className={({ isActive }) =>
                 [
-                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition-colors',
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors',
                   isActive
                     ? 'bg-white text-brand-600 shadow-sm dark:bg-slate-800 dark:text-brand-400'
                     : 'text-slate-500 hover:bg-white hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800',

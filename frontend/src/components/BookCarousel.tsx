@@ -88,7 +88,7 @@ function CarouselArrow({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition hover:text-slate-900 dark:bg-slate-800 dark:text-slate-300"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition hover:text-slate-900 dark:bg-slate-800 dark:text-slate-300"
     >
       {children}
     </button>

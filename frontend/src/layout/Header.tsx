@@ -35,7 +35,7 @@ export default function Header({ title, onOpenSidebar }: HeaderProps) {
 
         <button
           type="button"
-          className="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
           aria-label="Notificações"
         >
           <Bell className="h-5 w-5" />

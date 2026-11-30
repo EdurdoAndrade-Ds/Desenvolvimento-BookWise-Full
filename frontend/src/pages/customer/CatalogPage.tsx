@@ -170,14 +170,14 @@ export default function CatalogPage() {
             <button
               disabled={meta.page === 0}
               onClick={() => setPage((value) => Math.max(0, value - 1))}
-              className="rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+              className="min-h-[44px] rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
             >
               Anterior
             </button>
             <button
               disabled={meta.page >= meta.totalPages - 1}
               onClick={() => setPage((value) => value + 1)}
-              className="rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+              className="min-h-[44px] rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
             >
               Próxima
             </button>

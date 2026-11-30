@@ -147,14 +147,14 @@ export default function CategoriesPage() {
                     <div className="flex justify-end gap-1">
                       <button
                         onClick={() => openEdit(category)}
-                        className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-brand-600 dark:hover:bg-slate-800"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-slate-100 hover:text-brand-600 dark:hover:bg-slate-800"
                         title="Editar"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(category)}
-                        className="rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
                         title="Remover"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -177,14 +177,14 @@ export default function CategoriesPage() {
             <button
               disabled={meta.page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Anterior
             </button>
             <button
               disabled={meta.page >= meta.totalPages - 1}
               onClick={() => setPage((p) => p + 1)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Próxima
             </button>
