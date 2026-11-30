@@ -22,7 +22,7 @@ export default function CategoryFilterBar({ categories, value, onChange }: Categ
   return (
     <div className="flex gap-6 overflow-x-auto pb-1">
       <CategoryChip
-        label="All"
+        label="Todos"
         icon={Sparkles}
         accent={ACCENTS[0]}
         active={value === ''}
