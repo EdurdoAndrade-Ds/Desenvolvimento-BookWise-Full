@@ -8,7 +8,7 @@ import { isWebGLAvailable } from '../lib/webgl';
 import { loansService } from '../services/loansService';
 import { reservationsService } from '../services/reservationsService';
 import { salesService } from '../services/salesService';
-import { ApiError } from '../services/http';
+import { describeActionError } from '../lib/apiMessages';
 import { useCurrentCustomer } from '../context/useCurrentCustomer';
 
 /** Prazo padrao de emprestimo configurado em bookwise.loan.default-days. */
@@ -89,13 +89,7 @@ export default function BookExperienceModal({
       }
       onCompleted?.();
     } catch (err) {
-      setError(
-        err instanceof ApiError && err.status === 409
-          ? 'Não há estoque suficiente para concluir esta ação.'
-          : err instanceof ApiError
-            ? err.message
-            : 'Não foi possível concluir a ação.',
-      );
+      setError(describeActionError(err));
     } finally {
       setBusy(null);
     }
