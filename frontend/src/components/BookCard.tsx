@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import BookCover from './BookCover';
 import type { Book } from '../types/api';
-import { formatCurrency } from '../lib/format';
+import { formatBookFormat, formatCurrency } from '../lib/format';
 
 type BookCardVariant = 'card' | 'shelf';
 
@@ -53,6 +53,15 @@ export default function BookCard({ book, variant = 'card', onSelect }: BookCardP
             {book.title}
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">{book.author}</p>
+          <span
+            className={`mt-2 inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${
+              book.format === 'PHYSICAL'
+                ? 'bg-brand-100 text-brand-700 dark:bg-brand-600/20 dark:text-brand-300'
+                : 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300'
+            }`}
+          >
+            {formatBookFormat(book.format)}
+          </span>
         </div>
         <div className="flex items-center justify-between gap-2">
           <span className="font-semibold text-brand-700 dark:text-brand-400">
