@@ -103,20 +103,20 @@ export default function CatalogPage() {
         className="flex flex-col gap-3 sm:flex-row sm:items-center"
       >
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="find book"
+            placeholder="Buscar livro"
             aria-label="Buscar por título, autor ou ISBN"
             className="w-full rounded-full border border-cream-200 bg-white py-3 pl-12 pr-4 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
         </div>
         <button
           type="submit"
-          className="rounded-full bg-gradient-to-r from-pink-500 via-orange-400 to-emerald-400 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+          className="rounded-full bg-gradient-to-r from-pink-700 via-orange-700 to-emerald-700 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
-          search
+          Buscar
         </button>
       </form>
 
@@ -134,11 +134,22 @@ export default function CatalogPage() {
           </button>
         </div>
       ) : loading ? (
-        <div className="py-16 text-center text-slate-400">Carregando catálogo...</div>
+        <div
+          role="status"
+          aria-label="Carregando catálogo"
+          className="grid grid-cols-2 gap-5 sm:grid-cols-4"
+        >
+          {Array.from({ length: 8 }, (_, index) => (
+            <div
+              key={index}
+              className="h-56 animate-pulse rounded-2xl bg-cream-200 dark:bg-slate-800"
+            />
+          ))}
+        </div>
       ) : visibleBooks?.length ? (
         <>
           <BookCarousel
-            title="Popular"
+            title="Populares"
             books={visibleBooks}
             expanded={expanded === 'popular'}
             onToggleExpanded={() => toggleSection('popular')}
@@ -146,7 +157,7 @@ export default function CatalogPage() {
           />
           <BestsellerBanner book={visibleBooks[0]} onSelect={setSelected} />
           <BookCarousel
-            title="Latest"
+            title="Mais recentes"
             books={latestBooks}
             expanded={expanded === 'latest'}
             onToggleExpanded={() => toggleSection('latest')}
@@ -154,7 +165,7 @@ export default function CatalogPage() {
           />
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500 dark:border-slate-700">
+        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-600 dark:text-slate-400 dark:border-slate-700">
           Nenhum livro encontrado.
         </div>
       )}
@@ -168,14 +179,14 @@ export default function CatalogPage() {
             <button
               disabled={meta.page === 0}
               onClick={() => setPage((value) => Math.max(0, value - 1))}
-              className="rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+              className="min-h-[44px] rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
             >
               Anterior
             </button>
             <button
               disabled={meta.page >= meta.totalPages - 1}
               onClick={() => setPage((value) => value + 1)}
-              className="rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+              className="min-h-[44px] rounded-full border border-cream-200 bg-white px-4 py-2 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
             >
               Próxima
             </button>

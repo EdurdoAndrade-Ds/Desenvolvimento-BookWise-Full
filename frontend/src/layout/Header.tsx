@@ -23,7 +23,7 @@ export default function Header({ title, onOpenSidebar }: HeaderProps) {
 
       <div className="flex items-center gap-2 sm:gap-4">
         <div className="relative hidden md:block">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <input
             type="text"
             placeholder="Buscar..."
@@ -35,7 +35,7 @@ export default function Header({ title, onOpenSidebar }: HeaderProps) {
 
         <button
           type="button"
-          className="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+          className="relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
           aria-label="Notificações"
         >
           <Bell className="h-5 w-5" />
@@ -48,7 +48,7 @@ export default function Header({ title, onOpenSidebar }: HeaderProps) {
           </div>
           <div className="hidden text-sm leading-tight sm:block">
             <div className="font-medium text-slate-800 dark:text-slate-100">Admin</div>
-            <div className="text-xs text-slate-400">Administrador</div>
+            <div className="text-xs text-slate-500 dark:text-slate-400">Administrador</div>
           </div>
         </div>
       </div>

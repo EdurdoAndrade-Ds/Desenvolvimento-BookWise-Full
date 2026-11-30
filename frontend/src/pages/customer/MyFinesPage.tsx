@@ -1,23 +1,36 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import type { Fine } from '../../types/api';
 import { finesService } from '../../services/finesService';
 import { ApiError } from '../../services/http';
 import { formatCurrency, formatDate } from '../../lib/format';
 import { useCurrentCustomer } from '../../context/useCurrentCustomer';
+import {
+  CustomerPage,
+  CustomerPrompt,
+  EmptyMessage,
+  ErrorMessage,
+  ListSkeleton,
+} from '../../components/CustomerPageParts';
 import { FINE_STATUS_LABELS, FINE_STATUS_STYLES } from '../../lib/fineStatus';
 
 export default function MyFinesPage() {
   const { customer } = useCurrentCustomer();
   const [items, setItems] = useState<Fine[]>([]);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     if (!customer) return;
+    setLoading(true);
+    setError(null);
     try {
       const data = await finesService.list({ userId: customer.id, size: 100 });
       setItems(data.content);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Não foi possível carregar suas multas.');
+    } finally {
+      setLoading(false);
     }
   }, [customer]);
 
@@ -39,14 +52,21 @@ export default function MyFinesPage() {
   if (!customer) {
     return (
       <CustomerPage title="Minhas multas">
-        <CustomerPrompt />
+        <CustomerPrompt message="Selecione um cliente no cabeçalho para visualizar suas multas." />
       </CustomerPage>
     );
   }
   if (error) {
     return (
       <CustomerPage title="Minhas multas">
-        <ErrorMessage message={error} />
+        <ErrorMessage message={error} onRetry={load} />
+      </CustomerPage>
+    );
+  }
+  if (loading) {
+    return (
+      <CustomerPage title="Minhas multas">
+        <ListSkeleton />
       </CustomerPage>
     );
   }
@@ -58,8 +78,23 @@ export default function MyFinesPage() {
     );
   }
 
+  const pending = items.filter((fine) => fine.paymentStatus === 'PENDING');
+  const pendingTotal = pending.reduce((sum, fine) => sum + fine.value, 0);
+
   return (
     <CustomerPage title="Minhas multas">
+      {pending.length > 0 && (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-xl border border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+        >
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <p>
+            <strong>{formatCurrency(pendingTotal)} em multas pendentes.</strong> Novos empréstimos
+            ficam bloqueados até o pagamento. Pague abaixo para liberar.
+          </p>
+        </div>
+      )}
       <div className="space-y-3">
         {items.map((item) => (
           <div
@@ -70,11 +105,14 @@ export default function MyFinesPage() {
               <h2 className="font-semibold text-slate-800 dark:text-slate-100">
                 {formatCurrency(item.value)}
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                {item.daysLate} dias em atraso ·{' '}
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                {item.daysLate > 0
+                  ? `${formatCurrency(item.value / item.daysLate)} por dia × ${item.daysLate} dia(s) em atraso`
+                  : 'Atraso apurado na devolução'}{' '}
+                ·{' '}
                 {item.paymentDate
                   ? `paga em ${formatDate(item.paymentDate)}`
-                  : 'Pagamento pendente'}
+                  : 'pague para liberar novos empréstimos'}
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -86,7 +124,7 @@ export default function MyFinesPage() {
               {item.paymentStatus === 'PENDING' && (
                 <button
                   onClick={() => pay(item)}
-                  className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+                  className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800"
                 >
                   Pagar multa
                 </button>
@@ -96,32 +134,5 @@ export default function MyFinesPage() {
         ))}
       </div>
     </CustomerPage>
-  );
-}
-
-function CustomerPage({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{title}</h1>
-      {children}
-    </div>
-  );
-}
-
-function CustomerPrompt() {
-  return (
-    <p className="text-sm text-slate-500">
-      Selecione um cliente no cabeçalho para visualizar suas multas.
-    </p>
-  );
-}
-
-function ErrorMessage({ message }: { message: string }) {
-  return <p className="rounded-xl bg-red-50 p-4 text-red-700">{message}</p>;
-}
-
-function EmptyMessage({ message }: { message: string }) {
-  return (
-    <p className="rounded-xl border border-dashed p-10 text-center text-slate-500">{message}</p>
   );
 }

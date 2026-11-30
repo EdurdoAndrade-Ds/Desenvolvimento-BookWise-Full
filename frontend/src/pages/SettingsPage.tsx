@@ -53,7 +53,7 @@ function TabButton({
       className={`border-b-2 px-4 py-2.5 text-sm font-medium ${
         active
           ? 'border-brand-600 text-brand-700 dark:text-brand-400'
-          : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+          : 'border-transparent text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
       }`}
     >
       {children}
@@ -95,7 +95,7 @@ function AppearanceSettings() {
                 <span className="text-sm font-medium text-slate-800 dark:text-slate-100">
                   {label}
                 </span>
-                <span className="text-xs text-slate-400">{description}</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">{description}</span>
               </button>
             );
           })}
@@ -135,7 +135,7 @@ function PreferenceRow({ label, hint }: { label: string; hint: string }) {
   return (
     <li className="flex items-center justify-between py-3">
       <span className="text-slate-700 dark:text-slate-200">{label}</span>
-      <span className="text-xs text-slate-400">{hint}</span>
+      <span className="text-xs text-slate-500 dark:text-slate-400">{hint}</span>
     </li>
   );
 }
@@ -143,7 +143,7 @@ function PreferenceRow({ label, hint }: { label: string; hint: string }) {
 function Info({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <dt className="text-slate-400">{label}</dt>
+      <dt className="text-slate-500 dark:text-slate-400">{label}</dt>
       <dd className="text-slate-700 dark:text-slate-200">{value}</dd>
     </>
   );

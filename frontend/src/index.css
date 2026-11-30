@@ -10,7 +10,7 @@ body,
 
 body {
   margin: 0;
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'DM Sans Variable', 'DM Sans', system-ui, Avenir, Helvetica, Arial, sans-serif;
   background-color: #f6f7fb;
   color: #1f2937;
   transition:
@@ -21,4 +21,14 @@ body {
 .dark body {
   background-color: #0b1220;
   color: #e2e8f0;
+}
+
+/* Foco visivel em todos os controles (WCAG 2.4.7), inclusive os que usam outline-none. */
+:focus-visible {
+  outline: 2px solid #1a4bb0;
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: #a9c8ff;
 }

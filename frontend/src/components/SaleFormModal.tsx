@@ -74,7 +74,7 @@ export default function SaleFormModal({ onClose, onCreated }: SaleFormModalProps
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Nova venda</h2>
           <button
             onClick={onClose}
-            className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
           </button>
@@ -160,7 +160,7 @@ export default function SaleFormModal({ onClose, onCreated }: SaleFormModalProps
                   <button
                     type="button"
                     onClick={() => removeItem(index)}
-                    className="rounded-md p-2 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:hover:bg-red-500/10"
+                    className="rounded-md p-2 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-30 dark:hover:bg-red-500/10"
                     disabled={items.length === 1}
                     title="Remover"
                   >

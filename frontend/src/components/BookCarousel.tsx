@@ -37,7 +37,7 @@ export default function BookCarousel({
             onClick={onToggleExpanded}
             className="text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
           >
-            {expanded ? 'view less' : 'view all'}
+            {expanded ? 'ver menos' : 'ver todos'}
           </button>
           {!expanded && (
             <>
@@ -88,7 +88,7 @@ function CarouselArrow({
       type="button"
       onClick={onClick}
       aria-label={label}
-      className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition hover:text-slate-900 dark:bg-slate-800 dark:text-slate-300"
+      className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-slate-600 shadow-sm transition hover:text-slate-900 dark:bg-slate-800 dark:text-slate-300"
     >
       {children}
     </button>

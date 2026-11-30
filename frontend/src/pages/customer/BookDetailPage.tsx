@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, ShoppingCart } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, CheckCircle2, ShoppingCart } from 'lucide-react';
 import BookCover from '../../components/BookCover';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { Book } from '../../types/api';
@@ -7,6 +7,8 @@ import { booksService } from '../../services/booksService';
 import { loansService } from '../../services/loansService';
 import { reservationsService } from '../../services/reservationsService';
 import { salesService } from '../../services/salesService';
+import { finesService } from '../../services/finesService';
+import { describeActionError } from '../../lib/apiMessages';
 import { ApiError } from '../../services/http';
 import { formatCurrency } from '../../lib/format';
 import { useCurrentCustomer } from '../../context/useCurrentCustomer';
@@ -23,6 +25,17 @@ export default function BookDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
+  const [hasPendingFine, setHasPendingFine] = useState(false);
+
+  // A multa pendente bloqueia novos emprestimos: avisa antes de tentar.
+  useEffect(() => {
+    setHasPendingFine(false);
+    if (!customer) return;
+    finesService
+      .list({ userId: customer.id, size: 100 })
+      .then((page) => setHasPendingFine(page.content.some((f) => f.paymentStatus === 'PENDING')))
+      .catch(() => setHasPendingFine(false));
+  }, [customer]);
 
   const load = useCallback(async () => {
     if (!id) return;
@@ -76,20 +89,18 @@ export default function BookDetailPage() {
       }
       await load();
     } catch (err) {
-      setError(
-        err instanceof ApiError && err.status === 409
-          ? 'Não há estoque suficiente para concluir esta ação.'
-          : err instanceof ApiError
-            ? err.message
-            : 'Não foi possível concluir a ação.',
-      );
+      setError(describeActionError(err));
     } finally {
       setBusy(null);
     }
   };
 
   if (loading) {
-    return <div className="py-16 text-center text-slate-400">Carregando livro...</div>;
+    return (
+      <div className="py-16 text-center text-slate-500 dark:text-slate-400">
+        Carregando livro...
+      </div>
+    );
   }
 
   if (notFound) {
@@ -106,21 +117,29 @@ export default function BookDetailPage() {
   }
 
   if (!book) {
-    return <p className="text-red-600">{error ?? 'Livro indisponível.'}</p>;
+    return <p className="text-red-700 dark:text-red-400">{error ?? 'Livro indisponível.'}</p>;
   }
 
   const available = (book.stock ?? 0) > 0;
-  const disabledReason = !customer
-    ? 'Selecione um cliente no cabeçalho para continuar.'
-    : !available
-      ? 'Este livro está esgotado para empréstimos e compras.'
-      : undefined;
+  const reasons: string[] = [];
+  if (!customer) reasons.push('Selecione um cliente no cabeçalho para continuar.');
+  else {
+    if (!available) {
+      reasons.push(
+        'Emprestar e Comprar indisponíveis: sem exemplares em estoque. Você ainda pode reservar.',
+      );
+    }
+    if (hasPendingFine) {
+      reasons.push('Emprestar bloqueado: você tem multa pendente.');
+    }
+  }
+  const canBorrow = Boolean(customer) && available && !hasPendingFine;
 
   return (
     <div className="space-y-6">
       <button
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600"
+        className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-brand-600"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar
@@ -154,6 +173,18 @@ export default function BookDetailPage() {
               ISBN: {book.isbn} · {book.publishedYear ?? 'Ano não informado'} ·{' '}
               {book.format === 'PHYSICAL' ? 'Físico' : 'Digital'}
             </p>
+            {book.categories && book.categories.length > 0 && (
+              <ul aria-label="Categorias" className="mt-4 flex flex-wrap gap-2">
+                {book.categories.map((category) => (
+                  <li
+                    key={category.id}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-700 dark:text-slate-300"
+                  >
+                    {category.name}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="mt-auto pt-8">
@@ -162,26 +193,43 @@ export default function BookDetailPage() {
                 {book.price !== undefined ? formatCurrency(book.price) : 'Preço sob consulta'}
               </span>
               <span
-                className={`text-sm font-medium ${available ? 'text-emerald-600' : 'text-red-500'}`}
+                className={`text-sm font-medium ${available ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}
               >
                 {available ? `${book.stock} disponível(is)` : 'Esgotado'}
               </span>
             </div>
 
-            {disabledReason && (
-              <p className="mt-3 text-sm text-amber-700 dark:text-amber-400">{disabledReason}</p>
+            {reasons.length > 0 && (
+              <div
+                id="action-disabled-reason"
+                className="mt-3 flex items-start gap-2 rounded-lg border border-amber-500 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+              >
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <div>
+                  {reasons.map((reason) => (
+                    <p key={reason}>{reason}</p>
+                  ))}
+                  {hasPendingFine && (
+                    <Link to="/my-fines" className="font-semibold underline">
+                      Ver minhas multas
+                    </Link>
+                  )}
+                </div>
+              </div>
             )}
 
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <button
                 disabled={!customer || busy !== null}
+                aria-describedby={!customer ? 'action-disabled-reason' : undefined}
                 onClick={() => runAction('reserve')}
                 className="rounded-xl border border-brand-200 px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-brand-800 dark:text-brand-300 dark:hover:bg-brand-950"
               >
                 Reservar
               </button>
               <button
-                disabled={!customer || !available || busy !== null}
+                disabled={!canBorrow || busy !== null}
+                aria-describedby={reasons.length > 0 ? 'action-disabled-reason' : undefined}
                 onClick={() => runAction('borrow')}
                 className="rounded-xl bg-brand-600 px-4 py-3 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
               >
@@ -189,8 +237,9 @@ export default function BookDetailPage() {
               </button>
               <button
                 disabled={!customer || !available || busy !== null}
+                aria-describedby={reasons.length > 0 ? 'action-disabled-reason' : undefined}
                 onClick={() => runAction('buy')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ShoppingCart className="h-4 w-4" />
                 {busy === 'buy' ? 'Processando...' : 'Comprar'}

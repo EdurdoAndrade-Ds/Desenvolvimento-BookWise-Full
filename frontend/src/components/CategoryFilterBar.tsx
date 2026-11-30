@@ -6,7 +6,7 @@ const ACCENTS = [
   'bg-rose-100 text-rose-600',
   'bg-amber-100 text-amber-600',
   'bg-sky-100 text-sky-600',
-  'bg-emerald-100 text-emerald-600',
+  'bg-emerald-100 text-emerald-700 dark:text-emerald-400',
   'bg-violet-100 text-violet-600',
 ];
 
@@ -22,7 +22,7 @@ export default function CategoryFilterBar({ categories, value, onChange }: Categ
   return (
     <div className="flex gap-6 overflow-x-auto pb-1">
       <CategoryChip
-        label="All"
+        label="Todos"
         icon={Sparkles}
         accent={ACCENTS[0]}
         active={value === ''}

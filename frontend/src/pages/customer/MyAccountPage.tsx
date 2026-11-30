@@ -6,7 +6,7 @@ export default function MyAccountPage() {
 
   if (!customer) {
     return (
-      <div className="rounded-2xl border border-dashed p-12 text-center text-slate-500">
+      <div className="rounded-2xl border border-dashed p-12 text-center text-slate-600 dark:text-slate-400">
         Selecione um cliente no cabeçalho para visualizar sua conta.
       </div>
     );
@@ -18,8 +18,8 @@ export default function MyAccountPage() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <p className="text-lg font-semibold text-slate-800 dark:text-slate-100">{customer.name}</p>
-        <p className="mt-1 text-slate-500">{customer.email}</p>
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-1 text-slate-600 dark:text-slate-400">{customer.email}</p>
+        <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
           Cliente selecionado para esta sessão local. Quando a autenticação estiver disponível, esta
           informação virá da sua conta.
         </p>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as ImageIcon, Upload, Wand2 } from 'lucide-react';
 import type { Book } from '../../types/api';
+import Breadcrumb from '../../components/Breadcrumb';
 import { booksService } from '../../services/booksService';
 import { ApiError } from '../../services/http';
 import HistogramChart from '../../components/graphics/HistogramChart';
@@ -242,6 +243,7 @@ export default function CoverStudioPage() {
 
   return (
     <div className="space-y-6">
+      <Breadcrumb current="Cover Studio" />
       <section className="rounded-3xl bg-gradient-to-r from-brand-700 to-slate-900 px-6 py-8 text-white shadow-lg sm:px-10">
         <p className="mb-2 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brand-100">
           <Wand2 className="h-4 w-4" />

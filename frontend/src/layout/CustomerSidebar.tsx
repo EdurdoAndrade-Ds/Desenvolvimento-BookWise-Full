@@ -40,15 +40,9 @@ export default function CustomerSidebar() {
     <aside className="sticky top-0 z-10 flex w-full shrink-0 items-center gap-3 border-b border-cream-200 bg-cream-100 px-4 py-3 lg:h-screen lg:w-24 lg:flex-col lg:justify-between lg:border-b-0 lg:border-r lg:py-6 dark:border-slate-800 dark:bg-slate-900">
       <div className="flex min-w-0 flex-1 items-center gap-3 lg:flex-none lg:flex-col lg:gap-6">
         <Link
-          to="/"
-          className="shrink-0 text-sm font-bold tracking-tight text-slate-800 lg:text-base dark:text-slate-100"
-        >
-          Bookstore
-        </Link>
-        <Link
           to="/my-account"
           title="Minha conta"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
         >
           {avatar ?? <UserCircle className="h-6 w-6" />}
         </Link>
@@ -62,7 +56,7 @@ export default function CustomerSidebar() {
               aria-label={label}
               className={({ isActive }) =>
                 [
-                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition-colors',
+                  'flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl transition-colors',
                   isActive
                     ? 'bg-white text-brand-600 shadow-sm dark:bg-slate-800 dark:text-brand-400'
                     : 'text-slate-500 hover:bg-white hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800',
@@ -74,12 +68,6 @@ export default function CustomerSidebar() {
           ))}
         </nav>
       </div>
-      <Link
-        to="/my-account"
-        className="shrink-0 rounded-2xl bg-emerald-500 px-3 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-emerald-600 lg:[writing-mode:vertical-rl] lg:px-2 lg:py-6"
-      >
-        Subscribe
-      </Link>
     </aside>
   );
 }

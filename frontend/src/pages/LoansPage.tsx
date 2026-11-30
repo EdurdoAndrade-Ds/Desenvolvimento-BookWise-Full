@@ -85,15 +85,17 @@ export default function LoansPage() {
             </button>
           </div>
         ) : loading ? (
-          <div className="p-10 text-center text-sm text-slate-400">Carregando...</div>
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Carregando...
+          </div>
         ) : data && data.content.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-400">
+          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-500 dark:text-slate-400">
             <ArrowLeftRight className="h-8 w-8" />
             <p className="text-sm">Nenhum empréstimo registrado.</p>
           </div>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400 dark:border-slate-800">
+            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 dark:border-slate-800">
               <tr>
                 <th className="px-6 py-3 font-medium">Usuário</th>
                 <th className="px-6 py-3 font-medium">Livros</th>
@@ -156,14 +158,14 @@ export default function LoansPage() {
             <button
               disabled={meta.page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Anterior
             </button>
             <button
               disabled={meta.page >= meta.totalPages - 1}
               onClick={() => setPage((p) => p + 1)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Próxima
             </button>

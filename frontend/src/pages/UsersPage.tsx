@@ -85,7 +85,7 @@ export default function UsersPage() {
       {/* Barra de acoes */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-80">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -115,15 +115,17 @@ export default function UsersPage() {
             </button>
           </div>
         ) : loading ? (
-          <div className="p-10 text-center text-sm text-slate-400">Carregando...</div>
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Carregando...
+          </div>
         ) : data && data.content.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-400">
+          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-500 dark:text-slate-400">
             <UsersIcon className="h-8 w-8" />
             <p className="text-sm">Nenhum usuário encontrado.</p>
           </div>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400 dark:border-slate-800">
+            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 dark:border-slate-800">
               <tr>
                 <th className="px-6 py-3 font-medium">Usuário</th>
                 <th className="px-6 py-3 font-medium">Email</th>
@@ -155,7 +157,7 @@ export default function UsersPage() {
                   <td className="px-6 py-3 text-right">
                     <button
                       onClick={() => handleDelete(user)}
-                      className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
+                      className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-1.5 text-slate-500 dark:text-slate-400 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10"
                       title="Remover"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -178,14 +180,14 @@ export default function UsersPage() {
             <button
               disabled={meta.page === 0}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Anterior
             </button>
             <button
               disabled={meta.page >= meta.totalPages - 1}
               onClick={() => setPage((p) => p + 1)}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              className="min-h-[44px] rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
               Próxima
             </button>
