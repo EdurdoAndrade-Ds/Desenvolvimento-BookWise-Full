@@ -32,11 +32,13 @@ export default function StatCard({
       </div>
       <div className="mt-3 flex items-center gap-2 text-sm">
         {trend && (
-          <span className={`font-medium ${trendUp ? 'text-emerald-600' : 'text-red-600'}`}>
+          <span
+            className={`font-medium ${trendUp ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}
+          >
             {trendUp ? '▲' : '▼'} {trend}
           </span>
         )}
-        {hint && <span className="text-slate-400">{hint}</span>}
+        {hint && <span className="text-slate-500 dark:text-slate-400">{hint}</span>}
       </div>
     </div>
   );

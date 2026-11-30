@@ -73,7 +73,7 @@ export default function DashboardPage() {
           value={summary?.activeLoans ?? '—'}
           icon={ArrowLeftRight}
           hint="dado real da API"
-          accent="bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
+          accent="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
         />
         <StatCard
           label="Vendas do Mês"
@@ -98,7 +98,7 @@ export default function DashboardPage() {
             <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
               Empréstimos por mês
             </h2>
-            <span className="text-sm text-slate-400">agregado no banco</span>
+            <span className="text-sm text-slate-500 dark:text-slate-400">agregado no banco</span>
           </div>
           <div className="flex h-56 items-stretch gap-4">
             {monthly.map((m) => (
@@ -136,7 +136,7 @@ export default function DashboardPage() {
               </div>
             </div>
             <div className="flex items-start gap-3 rounded-lg bg-red-50 p-3 dark:bg-red-500/10">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-700 dark:text-red-400" />
               <div className="text-sm">
                 <p className="font-medium text-red-800 dark:text-red-300">
                   {summary?.overdueLoans ?? '—'} empréstimo(s) atrasado(s)
@@ -145,7 +145,7 @@ export default function DashboardPage() {
               </div>
             </div>
             <div className="flex items-start gap-3 rounded-lg bg-slate-50 p-3 dark:bg-slate-800/60">
-              <ShoppingCart className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
+              <ShoppingCart className="mt-0.5 h-5 w-5 shrink-0 text-slate-600 dark:text-slate-400" />
               <div className="text-sm">
                 <p className="font-medium text-slate-800 dark:text-slate-200">
                   {summary?.pendingFines ?? '—'} multa(s) pendente(s)
@@ -167,13 +167,15 @@ export default function DashboardPage() {
           <h2 className="text-base font-semibold text-slate-800 dark:text-slate-100">
             Livros mais emprestados
           </h2>
-          <span className="text-sm text-slate-400">ranking no banco</span>
+          <span className="text-sm text-slate-500 dark:text-slate-400">ranking no banco</span>
         </div>
         {topBooks.length === 0 ? (
-          <p className="p-6 text-sm text-slate-400">Nenhum empréstimo registrado.</p>
+          <p className="p-6 text-sm text-slate-500 dark:text-slate-400">
+            Nenhum empréstimo registrado.
+          </p>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-slate-400">
+            <thead className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="px-6 py-3 font-medium">Livro</th>
                 <th className="px-6 py-3 font-medium">Autor</th>
@@ -209,10 +211,12 @@ export default function DashboardPage() {
           </h2>
         </div>
         {recentLoans.length === 0 ? (
-          <p className="p-6 text-sm text-slate-400">Nenhum empréstimo registrado.</p>
+          <p className="p-6 text-sm text-slate-500 dark:text-slate-400">
+            Nenhum empréstimo registrado.
+          </p>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="text-xs uppercase tracking-wide text-slate-400">
+            <thead className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">
               <tr>
                 <th className="px-6 py-3 font-medium">Usuário</th>
                 <th className="px-6 py-3 font-medium">Livros</th>

@@ -81,7 +81,9 @@ export default function MyPurchasesPage() {
                 <h2 className="font-semibold text-slate-800 dark:text-slate-100">
                   {item.items.map((book) => book.bookTitle).join(', ')}
                 </h2>
-                <p className="mt-1 text-sm text-slate-500">{formatDate(item.saleDate)}</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  {formatDate(item.saleDate)}
+                </p>
               </div>
               <div className="flex flex-col items-end gap-2">
                 <strong className="text-brand-700 dark:text-brand-400">

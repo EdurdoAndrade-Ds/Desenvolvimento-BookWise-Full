@@ -59,7 +59,7 @@ export default function BookCard({ book, variant = 'card', onSelect }: BookCardP
             {book.price !== undefined ? formatCurrency(book.price) : 'Preço sob consulta'}
           </span>
           <span
-            className={`text-xs font-medium ${available ? 'text-emerald-600' : 'text-red-500'}`}
+            className={`text-xs font-medium ${available ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'}`}
           >
             {available ? 'Disponível' : 'Esgotado'}
           </span>

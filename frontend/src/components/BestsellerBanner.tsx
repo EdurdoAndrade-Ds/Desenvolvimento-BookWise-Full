@@ -10,7 +10,7 @@ interface BestsellerBannerProps {
 
 export default function BestsellerBanner({ book, onSelect }: BestsellerBannerProps) {
   const actionClassName =
-    'inline-block rounded-full bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600';
+    'inline-block rounded-full bg-orange-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-800';
 
   return (
     <section className="overflow-hidden rounded-3xl bg-gradient-to-r from-cream-100 to-cream-200 p-6 shadow-sm sm:p-10 dark:from-slate-900 dark:to-slate-800">

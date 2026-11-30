@@ -105,7 +105,7 @@ export default function MyFinesPage() {
               <h2 className="font-semibold text-slate-800 dark:text-slate-100">
                 {formatCurrency(item.value)}
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {item.daysLate > 0
                   ? `${formatCurrency(item.value / item.daysLate)} por dia × ${item.daysLate} dia(s) em atraso`
                   : 'Atraso apurado na devolução'}{' '}
@@ -124,7 +124,7 @@ export default function MyFinesPage() {
               {item.paymentStatus === 'PENDING' && (
                 <button
                   onClick={() => pay(item)}
-                  className="rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+                  className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800"
                 >
                   Pagar multa
                 </button>

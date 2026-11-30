@@ -103,7 +103,7 @@ export default function CatalogPage() {
         className="flex flex-col gap-3 sm:flex-row sm:items-center"
       >
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -114,7 +114,7 @@ export default function CatalogPage() {
         </div>
         <button
           type="submit"
-          className="rounded-full bg-gradient-to-r from-pink-500 via-orange-400 to-emerald-400 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+          className="rounded-full bg-gradient-to-r from-pink-700 via-orange-700 to-emerald-700 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
           search
         </button>
@@ -134,7 +134,9 @@ export default function CatalogPage() {
           </button>
         </div>
       ) : loading ? (
-        <div className="py-16 text-center text-slate-400">Carregando catálogo...</div>
+        <div className="py-16 text-center text-slate-500 dark:text-slate-400">
+          Carregando catálogo...
+        </div>
       ) : visibleBooks?.length ? (
         <>
           <BookCarousel
@@ -154,7 +156,7 @@ export default function CatalogPage() {
           />
         </>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-500 dark:border-slate-700">
+        <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center text-slate-600 dark:text-slate-400 dark:border-slate-700">
           Nenhum livro encontrado.
         </div>
       )}

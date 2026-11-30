@@ -59,7 +59,7 @@ export default function ReservationFormModal({ onClose, onCreated }: Reservation
           <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Nova reserva</h2>
           <button
             onClick={onClose}
-            className="rounded-full p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="rounded-full p-1 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
           >
             <X className="h-5 w-5" />
           </button>

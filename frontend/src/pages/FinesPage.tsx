@@ -68,15 +68,17 @@ export default function FinesPage() {
             </button>
           </div>
         ) : loading ? (
-          <div className="p-10 text-center text-sm text-slate-400">Carregando...</div>
+          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            Carregando...
+          </div>
         ) : data && data.content.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-400">
+          <div className="flex flex-col items-center gap-2 p-10 text-center text-slate-500 dark:text-slate-400">
             <CircleDollarSign className="h-8 w-8" />
             <p className="text-sm">Nenhuma multa registrada.</p>
           </div>
         ) : (
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-400 dark:border-slate-800">
+            <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400 dark:border-slate-800">
               <tr>
                 <th className="px-6 py-3 font-medium">Empréstimo</th>
                 <th className="px-6 py-3 font-medium">Usuário</th>
@@ -112,7 +114,7 @@ export default function FinesPage() {
                     {fine.paymentStatus === 'PENDING' && (
                       <button
                         onClick={() => handlePay(fine)}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
                         title="Registrar pagamento"
                       >
                         <CheckCircle2 className="h-4 w-4" /> Pagar

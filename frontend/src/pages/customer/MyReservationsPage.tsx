@@ -87,7 +87,7 @@ export default function MyReservationsPage() {
           >
             <div>
               <h2 className="font-semibold text-slate-800 dark:text-slate-100">{item.bookTitle}</h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 Reservado em {formatDate(item.reserveDate)}
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function MyReservationsPage() {
               {item.status === 'ACTIVE' && (
                 <button
                   onClick={() => cancel(item)}
-                  className="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
+                  className="rounded-lg border border-red-200 px-3 py-2 text-sm font-medium text-red-700 dark:text-red-400 hover:bg-red-50"
                 >
                   Cancelar reserva
                 </button>

@@ -23,7 +23,7 @@ export default function CustomerHeader() {
             Minha conta
           </Link>
           <label className="flex items-center gap-2">
-            <UserCircle className="h-5 w-5 text-slate-400" />
+            <UserCircle className="h-5 w-5 text-slate-500 dark:text-slate-400" />
             <span className="sr-only">Navegando como</span>
             <select
               value={customer?.id ?? ''}

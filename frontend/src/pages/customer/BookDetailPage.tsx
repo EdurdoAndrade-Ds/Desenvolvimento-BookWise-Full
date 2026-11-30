@@ -96,7 +96,11 @@ export default function BookDetailPage() {
   };
 
   if (loading) {
-    return <div className="py-16 text-center text-slate-400">Carregando livro...</div>;
+    return (
+      <div className="py-16 text-center text-slate-500 dark:text-slate-400">
+        Carregando livro...
+      </div>
+    );
   }
 
   if (notFound) {
@@ -113,7 +117,7 @@ export default function BookDetailPage() {
   }
 
   if (!book) {
-    return <p className="text-red-600">{error ?? 'Livro indisponível.'}</p>;
+    return <p className="text-red-700 dark:text-red-400">{error ?? 'Livro indisponível.'}</p>;
   }
 
   const available = (book.stock ?? 0) > 0;
@@ -135,7 +139,7 @@ export default function BookDetailPage() {
     <div className="space-y-6">
       <button
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-brand-600"
+        className="inline-flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400 hover:text-brand-600"
       >
         <ArrowLeft className="h-4 w-4" />
         Voltar
@@ -223,7 +227,7 @@ export default function BookDetailPage() {
                 disabled={!customer || !available || busy !== null}
                 aria-describedby={reasons.length > 0 ? 'action-disabled-reason' : undefined}
                 onClick={() => runAction('buy')}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ShoppingCart className="h-4 w-4" />
                 {busy === 'buy' ? 'Processando...' : 'Comprar'}

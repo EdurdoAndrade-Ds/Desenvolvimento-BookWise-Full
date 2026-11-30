@@ -149,17 +149,17 @@ export default function BookExperienceModal({
           }`}
         >
           {category ? (
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#8a6b4f] dark:text-brand-300">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#76593f] dark:text-brand-300">
               {category}
             </p>
           ) : null}
           <h2 className="mt-3 font-serif text-4xl leading-tight text-[#1d1b18] dark:text-slate-100">
             {book.title}
           </h2>
-          <p className="mt-2 text-sm text-[#8a6b4f] dark:text-slate-400">{book.author}</p>
+          <p className="mt-2 text-sm text-[#76593f] dark:text-slate-400">{book.author}</p>
 
           <div className="mt-8 border-t border-[#e0d9cc] pt-6 dark:border-slate-800">
-            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9b9488] dark:text-slate-500">
+            <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6f6a62] dark:text-slate-400">
               Sobre o livro
             </p>
             <dl className="mt-4 space-y-2 text-sm text-[#4d4842] dark:text-slate-300">
@@ -174,11 +174,11 @@ export default function BookExperienceModal({
 
           <div className="mt-8 grid grid-cols-2 gap-6 border-t border-[#e0d9cc] pt-6 dark:border-slate-800">
             <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9b9488] dark:text-slate-500">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6f6a62] dark:text-slate-400">
                 Empréstimo
               </p>
               <p className="mt-2 font-serif text-2xl text-[#1d1b18] dark:text-slate-100">Grátis</p>
-              <p className="mt-1 text-xs text-[#9b9488] dark:text-slate-500">
+              <p className="mt-1 text-xs text-[#6f6a62] dark:text-slate-400">
                 {LOAN_DAYS} dias · {availability}
               </p>
               <button
@@ -193,19 +193,19 @@ export default function BookExperienceModal({
                 type="button"
                 disabled={busy !== null}
                 onClick={() => void runAction('reserve')}
-                className="mt-2 w-full text-[0.75rem] font-medium text-[#8a6b4f] underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:opacity-40 dark:text-brand-300"
+                className="mt-2 w-full text-[0.75rem] font-medium text-[#76593f] underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:opacity-40 dark:text-brand-300"
               >
                 {busy === 'reserve' ? 'Processando...' : 'Reservar'}
               </button>
             </div>
             <div>
-              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#9b9488] dark:text-slate-500">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[#6f6a62] dark:text-slate-400">
                 Compra
               </p>
               <p className="mt-2 font-serif text-2xl text-[#1d1b18] dark:text-slate-100">
                 {formatCurrency(book.price)}
               </p>
-              <p className="mt-1 text-xs text-[#9b9488] dark:text-slate-500">
+              <p className="mt-1 text-xs text-[#6f6a62] dark:text-slate-400">
                 {formatBookFormat(book.format).toLowerCase()}
               </p>
               <button
@@ -245,7 +245,7 @@ export default function BookExperienceModal({
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex justify-between gap-3">
-      <dt className="text-[#9b9488] dark:text-slate-500">{label}</dt>
+      <dt className="text-[#6f6a62] dark:text-slate-400">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
   );
