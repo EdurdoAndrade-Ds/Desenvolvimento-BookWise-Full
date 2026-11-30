@@ -11,7 +11,12 @@ import {
   ErrorMessage,
   ListSkeleton,
 } from '../../components/CustomerPageParts';
-import { LOAN_STATUS_LABELS, LOAN_STATUS_STYLES } from '../../lib/loanStatus';
+import {
+  DUE_TONE_STYLES,
+  LOAN_STATUS_LABELS,
+  LOAN_STATUS_STYLES,
+  loanDueInfo,
+} from '../../lib/loanStatus';
 
 export default function MyLoansPage() {
   const { customer } = useCurrentCustomer();
@@ -73,29 +78,43 @@ export default function MyLoansPage() {
   return (
     <CustomerPage title="Meus empréstimos">
       <div className="space-y-3">
-        {items.map((loan) => (
-          <div
-            key={loan.id}
-            className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
-          >
-            <div className="flex justify-between gap-4">
-              <div>
-                <h2 className="font-semibold text-slate-800 dark:text-slate-100">
-                  {loan.items.map((item) => item.bookTitle).join(', ')}
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Empréstimo em {formatDate(loan.loanDate)} · devolução prevista em{' '}
-                  {formatDate(loan.dueDate)}
-                </p>
+        {items.map((loan) => {
+          const due = loanDueInfo(loan);
+          return (
+            <div
+              key={loan.id}
+              className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            >
+              <div className="flex justify-between gap-4">
+                <div>
+                  <h2 className="font-semibold text-slate-800 dark:text-slate-100">
+                    {loan.items.map((item) => item.bookTitle).join(', ')}
+                  </h2>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    Empréstimo em {formatDate(loan.loanDate)}
+                  </p>
+                  <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+                    <span className="font-semibold text-slate-800 dark:text-slate-100">
+                      {loan.status === 'RETURNED'
+                        ? `Devolvido em ${formatDate(loan.returnDate)}`
+                        : `Devolver até ${formatDate(loan.dueDate)}`}
+                    </span>
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${DUE_TONE_STYLES[due.tone]}`}
+                    >
+                      {due.label}
+                    </span>
+                  </p>
+                </div>
+                <span
+                  className={`inline-flex h-fit rounded-full px-2.5 py-0.5 text-xs font-medium ${LOAN_STATUS_STYLES[loan.status]}`}
+                >
+                  {LOAN_STATUS_LABELS[loan.status]}
+                </span>
               </div>
-              <span
-                className={`inline-flex h-fit rounded-full px-2.5 py-0.5 text-xs font-medium ${LOAN_STATUS_STYLES[loan.status]}`}
-              >
-                {LOAN_STATUS_LABELS[loan.status]}
-              </span>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </CustomerPage>
   );
