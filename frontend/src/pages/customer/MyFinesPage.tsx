@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import type { Fine } from '../../types/api';
 import { finesService } from '../../services/finesService';
 import { ApiError } from '../../services/http';
@@ -77,8 +78,23 @@ export default function MyFinesPage() {
     );
   }
 
+  const pending = items.filter((fine) => fine.paymentStatus === 'PENDING');
+  const pendingTotal = pending.reduce((sum, fine) => sum + fine.value, 0);
+
   return (
     <CustomerPage title="Minhas multas">
+      {pending.length > 0 && (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-xl border border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+        >
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          <p>
+            <strong>{formatCurrency(pendingTotal)} em multas pendentes.</strong> Novos empréstimos
+            ficam bloqueados até o pagamento. Pague abaixo para liberar.
+          </p>
+        </div>
+      )}
       <div className="space-y-3">
         {items.map((item) => (
           <div
@@ -90,10 +106,13 @@ export default function MyFinesPage() {
                 {formatCurrency(item.value)}
               </h2>
               <p className="mt-1 text-sm text-slate-500">
-                {item.daysLate} dias em atraso ·{' '}
+                {item.daysLate > 0
+                  ? `${formatCurrency(item.value / item.daysLate)} por dia × ${item.daysLate} dia(s) em atraso`
+                  : 'Atraso apurado na devolução'}{' '}
+                ·{' '}
                 {item.paymentDate
                   ? `paga em ${formatDate(item.paymentDate)}`
-                  : 'Pagamento pendente'}
+                  : 'pague para liberar novos empréstimos'}
               </p>
             </div>
             <div className="flex items-center gap-3">
