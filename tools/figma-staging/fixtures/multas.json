@@ -1,0 +1,29 @@
+[
+  {
+    "id": 201,
+    "loanId": 103,
+    "userName": "Marina Souza",
+    "value": 20,
+    "daysLate": 10,
+    "paymentStatus": "PENDING",
+    "paymentDate": null
+  },
+  {
+    "id": 202,
+    "loanId": 104,
+    "userName": "Marina Souza",
+    "value": 4,
+    "daysLate": 2,
+    "paymentStatus": "PAID",
+    "paymentDate": "2026-10-21"
+  },
+  {
+    "id": 203,
+    "loanId": 106,
+    "userName": "Beatriz Lima",
+    "value": 2,
+    "daysLate": 1,
+    "paymentStatus": "PENDING",
+    "paymentDate": null
+  }
+]

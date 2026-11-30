@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "name": "Tecnologia",
+    "description": "Programação e arquitetura"
+  },
+  {
+    "id": 2,
+    "name": "Romance",
+    "description": "Ficção literária"
+  },
+  {
+    "id": 3,
+    "name": "Ficção científica",
+    "description": "Futuros possíveis"
+  },
+  {
+    "id": 4,
+    "name": "Clássicos",
+    "description": "Literatura nacional e universal"
+  },
+  {
+    "id": 5,
+    "name": "Negócios",
+    "description": "Gestão e carreira"
+  }
+]

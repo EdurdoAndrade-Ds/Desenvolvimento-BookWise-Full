@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "Administrador BookWise",
+    "email": "admin@bookwise.com",
+    "role": "ADMIN"
+  },
+  {
+    "id": 2,
+    "name": "Marina Souza",
+    "email": "marina.souza@email.com",
+    "role": "READER"
+  },
+  {
+    "id": 3,
+    "name": "Carlos Pereira",
+    "email": "carlos.pereira@email.com",
+    "role": "READER"
+  },
+  {
+    "id": 4,
+    "name": "Beatriz Lima",
+    "email": "beatriz.lima@email.com",
+    "role": "READER"
+  },
+  {
+    "id": 5,
+    "name": "Rafael Gomes",
+    "email": "rafael.gomes@email.com",
+    "role": "LIBRARIAN"
+  }
+]
