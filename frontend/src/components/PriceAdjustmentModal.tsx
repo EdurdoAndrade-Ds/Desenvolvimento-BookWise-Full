@@ -266,10 +266,13 @@ export default function PriceAdjustmentModal({
           )}
 
           {factor !== null && (
-            <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-              SQL executado no banco:{' '}
-              <code>UPDATE books SET price = ROUND(price * {factor.toFixed(4)}, 2)</code>
-            </p>
+            <details className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+              <summary className="cursor-pointer font-medium">Detalhes técnicos</summary>
+              <p className="mt-2">
+                SQL executado no banco:{' '}
+                <code>UPDATE books SET price = ROUND(price * {factor.toFixed(4)}, 2)</code>
+              </p>
+            </details>
           )}
 
           <div className="flex justify-end gap-3 pt-2">
