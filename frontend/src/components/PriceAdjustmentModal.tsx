@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { AlertTriangle, X } from 'lucide-react';
 import type { Book, Category } from '../types/api';
 import {
   booksService,
@@ -32,6 +32,7 @@ export default function PriceAdjustmentModal({
   const [categoryId, setCategoryId] = useState<number | ''>('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
 
   useEffect(() => {
     Promise.all([booksService.list({ size: 200 }), categoriesService.listAll()])
@@ -49,14 +50,17 @@ export default function PriceAdjustmentModal({
         : 1 + Number(percentage) / 100
       : null;
 
+  const percentageError = validatePercentage(percentage);
+  const showPercentageError = touched && percentageError !== null;
+  /** Sem nenhum filtro o ajuste atinge todo o acervo. */
+  const affectsAll = scope === 'ALL';
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
+    setTouched(true);
     const value = Number(percentage);
-    if (!Number.isFinite(value) || value <= 0 || value > 90) {
-      setError('Informe um percentual entre 0,01 e 90.');
-      return;
-    }
+    if (percentageError) return;
     if (scope === 'BOOK' && bookId === '') {
       setError('Selecione o livro.');
       return;
@@ -124,9 +128,23 @@ export default function PriceAdjustmentModal({
                 min="0.01"
                 max="90"
                 value={percentage}
-                onChange={(e) => setPercentage(e.target.value)}
-                className={inputClass}
+                onChange={(e) => {
+                  setPercentage(e.target.value);
+                  setTouched(true);
+                }}
+                onBlur={() => setTouched(true)}
+                aria-invalid={showPercentageError}
+                aria-describedby={showPercentageError ? 'percentage-error' : undefined}
+                className={`${inputClass} ${showPercentageError ? 'border-red-500 dark:border-red-400' : ''}`}
               />
+              {showPercentageError && (
+                <span
+                  id="percentage-error"
+                  className="mt-1 block text-xs font-medium text-red-700 dark:text-red-300"
+                >
+                  {percentageError}
+                </span>
+              )}
             </label>
           </div>
 
@@ -179,6 +197,19 @@ export default function PriceAdjustmentModal({
             </label>
           )}
 
+          {affectsAll && (
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-lg border border-amber-500 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-400 dark:bg-amber-950/40 dark:text-amber-100"
+            >
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <p>
+                <strong>Atenção: sem filtro, o reajuste afeta TODO o acervo.</strong> Escolha um
+                livro ou uma categoria se quiser limitar o alcance.
+              </p>
+            </div>
+          )}
+
           {factor !== null && (
             <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
               SQL executado no banco:{' '}
@@ -199,13 +230,23 @@ export default function PriceAdjustmentModal({
               disabled={saving}
               className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
             >
-              {saving ? 'Aplicando...' : 'Aplicar'}
+              {saving ? 'Aplicando...' : affectsAll ? 'Aplicar em todo o acervo' : 'Aplicar'}
             </button>
           </div>
         </form>
       </div>
     </div>
   );
+}
+
+/** Faixa aceita pelo back-end: 0,01% a 90%. */
+function validatePercentage(value: string): string | null {
+  if (value.trim() === '') return 'Informe o percentual.';
+  const number = Number(value);
+  if (!Number.isFinite(number) || number < 0.01 || number > 90) {
+    return 'Informe um percentual entre 0,01% e 90%.';
+  }
+  return null;
 }
 
 const labelClass = 'mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300';
