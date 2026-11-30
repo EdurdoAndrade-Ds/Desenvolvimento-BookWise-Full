@@ -74,12 +74,6 @@ export default function CustomerSidebar() {
           ))}
         </nav>
       </div>
-      <Link
-        to="/my-account"
-        className="shrink-0 rounded-2xl bg-emerald-700 px-3 py-2 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:bg-emerald-800 lg:[writing-mode:vertical-rl] lg:px-2 lg:py-6"
-      >
-        Subscribe
-      </Link>
     </aside>
   );
 }

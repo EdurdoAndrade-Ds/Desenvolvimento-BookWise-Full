@@ -107,7 +107,7 @@ export default function CatalogPage() {
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="find book"
+            placeholder="Buscar livro"
             aria-label="Buscar por título, autor ou ISBN"
             className="w-full rounded-full border border-cream-200 bg-white py-3 pl-12 pr-4 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
           />
@@ -116,7 +116,7 @@ export default function CatalogPage() {
           type="submit"
           className="rounded-full bg-gradient-to-r from-pink-700 via-orange-700 to-emerald-700 px-8 py-3 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
         >
-          search
+          Buscar
         </button>
       </form>
 
@@ -149,7 +149,7 @@ export default function CatalogPage() {
       ) : visibleBooks?.length ? (
         <>
           <BookCarousel
-            title="Popular"
+            title="Populares"
             books={visibleBooks}
             expanded={expanded === 'popular'}
             onToggleExpanded={() => toggleSection('popular')}
@@ -157,7 +157,7 @@ export default function CatalogPage() {
           />
           <BestsellerBanner book={visibleBooks[0]} onSelect={setSelected} />
           <BookCarousel
-            title="Latest"
+            title="Mais recentes"
             books={latestBooks}
             expanded={expanded === 'latest'}
             onToggleExpanded={() => toggleSection('latest')}

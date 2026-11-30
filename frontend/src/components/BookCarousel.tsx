@@ -37,7 +37,7 @@ export default function BookCarousel({
             onClick={onToggleExpanded}
             className="text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
           >
-            {expanded ? 'view less' : 'view all'}
+            {expanded ? 'ver menos' : 'ver todos'}
           </button>
           {!expanded && (
             <>

@@ -42,7 +42,7 @@ const MOBILE = { width: 390, height: 844 };
 
 test('01-catalogo', async ({ page }) => {
   await open(page, '/', { customer: CARLOS });
-  await expect(page.getByRole('heading', { name: 'Popular', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Populares', exact: true })).toBeVisible();
   await waitCanvas(page);
   await shot(page, '01-catalogo');
 });
@@ -50,14 +50,14 @@ test('01-catalogo', async ({ page }) => {
 test('01-catalogo-mobile', async ({ page }) => {
   await page.setViewportSize(MOBILE);
   await open(page, '/', { customer: CARLOS });
-  await expect(page.getByRole('heading', { name: 'Popular', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Populares', exact: true })).toBeVisible();
   await waitCanvas(page);
   await shot(page, '01-catalogo-mobile');
 });
 
 test('01-catalogo-dark', async ({ page }) => {
   await open(page, '/', { customer: CARLOS, theme: 'dark' });
-  await expect(page.getByRole('heading', { name: 'Popular', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Populares', exact: true })).toBeVisible();
   await waitCanvas(page);
   await shot(page, '01-catalogo-dark');
 });
@@ -73,7 +73,7 @@ test('02-catalogo-skeleton', async ({ page }) => {
 
 test('03-catalogo-filtros-ativos', async ({ page }) => {
   await open(page, '/', { customer: CARLOS });
-  await expect(page.getByRole('heading', { name: 'Popular', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Populares', exact: true })).toBeVisible();
   await page.getByLabel('Buscar por título, autor ou ISBN').fill('machado');
   await page.getByRole('button', { name: 'Romance' }).click();
   await expect(page.getByRole('button', { name: 'Romance' })).toHaveAttribute(
@@ -125,7 +125,7 @@ test('08-detalhe-404', async ({ page }) => {
 
 test('09-reservar-modal', async ({ page }) => {
   await open(page, '/', { customer: CARLOS });
-  await expect(page.getByRole('heading', { name: 'Popular', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Populares', exact: true })).toBeVisible();
   // O card da vitrine abre a "experiencia do livro" (modal com Emprestar/Reservar/Comprar).
   await page
     .getByRole('button', { name: /Domain-Driven Design/ })
