@@ -34,12 +34,14 @@ Legenda: **ok** · **parcial** · **ausente**. Prints em [`prints/`](prints/).
 | E2 | Contraste 4,5:1 / 3:1 nos dois temas | parcial | ok | vários | Ver [`INVENTARIO.md`](INVENTARIO.md#4-contraste-medido) |
 | E3 | Alvos de toque de 44px | parcial | ok | vários | Botões de ícone, paginação, nav, seletor |
 | E4 | Selos de status com cor + texto | ok | ok | `lib/*Status.ts` | |
-| E5 | Textos curtos e diretos | parcial | parcial | — | Catálogo mistura inglês ("find book", "search", "view all", "Popular", "Latest", "2023 year 50 most popular bestseller", "Subscribe") |
+| E5 | Textos curtos e diretos | parcial | ok | `CatalogPage.tsx`, `BookCarousel.tsx`, `BestsellerBanner.tsx` | Vitrine em português; sobra o rótulo "Bookstore" do hero. SQL do reajuste em "Detalhes técnicos"; "dado real da API" removido |
+| E6 | Fonte DM Sans carregada | parcial | ok | `main.tsx`, `tailwind.config.js`, `index.css` | Antes declarada e não aplicada; agora auto-hospedada |
+| E7 | Navegação do leitor sem duplicação | parcial | parcial | `CustomerSidebar.tsx` | "Bookstore" e "Subscribe" removidos; avatar e link "Minha conta" seguem duplicados (mobile) |
 
 ## Pendências (mudança grande, de back-end ou de decisão de produto)
 
 1. Filtros de formato e disponibilidade no catálogo (1c) e filtro de categoria que valha para todas as páginas: exigem parâmetros no `GET /api/v1/books`.
-2. Copy em inglês do catálogo e botão "Subscribe" que leva a `/my-account` sem assinatura no back-end (E5). Decidir se a vitrine fica ou sai.
-3. Fontes e paleta diferentes do protótipo (ver inventário): decisão de design, não correção.
+2. Paleta diferente do protótipo e fonte DM Sans no lugar de Inter (ver inventário): decisão de design, não correção.
+3. Rótulo "Bookstore" do hero ainda em inglês; avatar e link "Minha conta" duplicados no desktop (E7).
 4. Skeleton nas telas do back-office (as listas usam o texto "Carregando...").
 5. Não há autenticação: o "cliente atual" é o seletor do header (mantido).

@@ -11,7 +11,7 @@ Layout do back-office: `AppLayout` = `Sidebar` (recolhível, menu móvel) + `Hea
 
 | Rota | Tela | Componentes | Print |
 |---|---|---|---|
-| `/` | Catálogo | `BookstoreHero` → `BookstoreShelf3D`, busca (form), `CategoryFilterBar`, `BookCarousel` ×2 (Popular, Latest) → `BookCard`, `BestsellerBanner`, paginação, `BookExperienceModal` → `BookViewer3D` | 01–04, 09, 26 |
+| `/` | Catálogo | `BookstoreHero` → `BookstoreShelf3D`, busca (form), `CategoryFilterBar`, `BookCarousel` ×2 (Populares, Mais recentes) → `BookCard`, `BestsellerBanner`, paginação, `BookExperienceModal` → `BookViewer3D` | 01–04, 09, 26 |
 | `/books/:id` | Detalhe do livro | `BookCover`, chips de categoria, avisos, 3 botões de ação | 05–08, 10 |
 | `/my-loans` | Meus empréstimos | `CustomerPage`, selos de status e de prazo, `ListSkeleton`, `ErrorMessage` | 11 |
 | `/my-reservations` | Minhas reservas | idem, botão "Cancelar reserva" | 12 |
@@ -29,6 +29,8 @@ Layout do back-office: `AppLayout` = `Sidebar` (recolhível, menu móvel) + `Hea
 | `/adm/fines` | Multas | tabela, "Pagar" | — |
 | `/adm/users` | Usuários | tabela, `UserFormModal` | — |
 | `/adm/settings` | Configurações | abas "Aparência" (tema) e "Banco de dados" (`DatabaseSchemaTab`) | — |
+
+Navegação duplicada: a barra lateral (só ícones) é a única navegação; o rótulo "Bookstore" foi removido. Ainda existem dois caminhos para "Minha conta" (avatar na barra lateral e link no header), mantidos porque o link do header some abaixo de 640 px.
 
 Estados do print 27 (seletor de cliente): a lista nativa do `<select>` não aparece em captura; o print exibe as opções com `size=4` aplicado só na captura.
 
@@ -104,13 +106,13 @@ Sem WebGL: `lib/webgl.isWebGLAvailable` troca o canvas por texto ("Este navegado
 | Sucesso (botão Comprar/Pagar) | `emerald-700` `#047857`, hover `emerald-800` `#065f46` | idem |
 | Aviso | `amber-50/500/900` (`#fffbeb #f59e0b #78350f`) | `amber-950/40`, borda `amber-400`, texto `amber-100` |
 | Perigo / erro | `red-50`, `red-700` `#b91c1c` | `red-950/30`, texto `red-300` |
-| Vitrine/banner | `orange-700` `#c2410c` (botão "view out"); busca com gradiente `pink-700 → orange-700 → emerald-700` | idem |
+| Vitrine/banner | `orange-700` `#c2410c` (botão "Ver livro"); busca com gradiente `pink-700 → orange-700 → emerald-700` | idem |
 | Modal do livro (hex) | fundo `#f6f3ec`, texto `#1d1b18`, rótulo `#6f6a62`, destaque `#76593f`, botão `#2a211b` | cartão `slate-900` |
 | Foco | outline `#1a4bb0` 2px, offset 2px | `#a9c8ff` |
 Cena 3D: fundo do modal `#2c1a10 → #12100f`; madeira da estante `#8b5a2b`.
 
 ### Tipografia
-- Declarado: `sans` = "DM Sans", `serif` = "Playfair Display" (Google Fonts em `index.html`, pesos 400/500/700 e 500/600/700). `body` usa `system-ui, Avenir, Helvetica, Arial, sans-serif` (a classe `font-sans` não é aplicada ao body).
+- `sans` = "DM Sans", carregada de fato e auto-hospedada (`@fontsource-variable/dm-sans`, importada em `main.tsx`; família "DM Sans Variable", pesos 100–1000), aplicada ao `body` e a `font-sans`. `serif` = "Playfair Display", ainda via Google Fonts em `index.html` (pesos 500/600/700).
 - `font-serif` só na vitrine (`h1` do hero) e no modal do livro. `font-mono` (mono padrão do Tailwind) só na coluna ISBN do admin e nos preços da prévia do reajuste.
 - Escala usada: `text-xs` 12 · `text-sm` 14 · `text-base` 16 · `text-lg` 18 · `text-xl` 20 · `text-2xl` 24 · `text-3xl` 30 · `text-4xl` 36; pesos 400/500/600/700/800; rótulos em caixa-alta com `tracking-wide` / `tracking-[0.18em]` / `tracking-[0.3em]`.
 
@@ -132,7 +134,7 @@ Sombras: `shadow-sm` (cartões) · `shadow-lg` (hover do card, toast, modal do l
 | Sucesso `#15803D` | `emerald-700 #047857` (verde-azulado, não `green-700`) |
 | Alerta `#B45309` | `amber-100/800` nos selos; alerta em `amber-50/900` |
 | Perigo `#B91C1C` | `red-700 #b91c1c` — **igual** |
-| Fonte Inter | DM Sans declarada, mas o `body` renderiza `system-ui` |
+| Fonte Inter | DM Sans (carregada e aplicada ao body); Inter não é usada |
 | JetBrains Mono em ISBN, preços e percentuais | Só o ISBN do admin usa `font-mono` (mono do sistema); preços e percentuais usam a fonte sans |
 | Tema escuro | Existe (classe `dark`), com `slate-900/950` e `brand-300/400` |
 
@@ -227,15 +229,15 @@ WCAG 2.2 AA: texto ≥ 4,5:1; elementos gráficos ≥ 3:1. Razões calculadas co
 Idioma: pt-BR, exceto as marcas em inglês do catálogo, listadas como estão.
 
 ### Estrutura do leitor
-- Sidebar: "Bookstore"; ícones com `title`/`aria-label`: Catálogo, Empréstimos, Reservas, Compras, Multas, Estante 3D, Cover Studio; avatar com iniciais (`title` "Minha conta"); botão vertical "Subscribe".
+- Sidebar: sem texto de marca (a marca "BookWise" está só no header); ícones com `title`/`aria-label`: Catálogo, Empréstimos, Reservas, Compras, Multas, Estante 3D, Cover Studio; avatar com iniciais (`title` "Minha conta").
 - Header: "BookWise" (logo), "Minha conta", rótulo oculto "Navegando como", opção "Navegando como...", tema: "Ativar tema escuro" / "Ativar tema claro".
 - Rodapé: "BookWise · Sua biblioteca, sempre com você." · "Voltar ao catálogo".
 
 ### Catálogo `/`
 - Hero: "Bookstore" · "Escolha uma história" / "Entre nela" · "Passe o mouse pelas prateleiras, clique em um livro para trazê-lo ao centro, gire-o com o arraste e abra a capa para ver os dados do acervo." · "Arraste para girar · scroll para aproximar · clique na capa para abrir".
 - Sem WebGL: "Este navegador não expõe um contexto WebGL, então a estante 3D não pode ser renderizada." · Sem livros: "Nenhum livro no acervo para montar a estante."
-- Busca: placeholder "find book", `aria-label` "Buscar por título, autor ou ISBN", botão "search". Filtros: chip "All" + nomes das categorias.
-- Seções: "Popular", "Latest", "view all" / "view less", setas "Voltar em {título}" / "Avançar em {título}". Banner: "2023 year 50 most popular bestseller" · "Uma seleção dos títulos mais procurados do acervo BookWise, reunidos para você descobrir sua próxima leitura." · "view out".
+- Busca: placeholder "Buscar livro", `aria-label` "Buscar por título, autor ou ISBN", botão "Buscar". Filtros: chip "Todos" + nomes das categorias.
+- Seções: "Populares", "Mais recentes", "ver todos" / "ver menos", setas "Voltar em {título}" / "Avançar em {título}". Banner: "Os títulos mais procurados do acervo" · "Uma seleção dos títulos mais procurados do acervo BookWise, reunidos para você descobrir sua próxima leitura." · "Ver livro". Palavras ainda em inglês: o rótulo "Bookstore" do hero.
 - Card: selo "Físico" / "Digital"; preço ou "Preço sob consulta"; "Disponível" / "Esgotado".
 - Estados: skeleton (`aria-label` "Carregando catálogo"); vazio "Nenhum livro encontrado."; erro (mensagem da API ou "Não foi possível carregar o catálogo.") + "Tentar novamente"; paginação "{n} livro(s) · página {p} de {t}", "Anterior", "Próxima".
 - Modal da experiência: "Exploração do livro", `aria-label` "Experiência 3D de {título}", "Fechar experiência do livro", "Sobre o livro", ISBN, Formato, Publicação, "Empréstimo" / "Grátis" / "14 dias · {n} no acervo", "Emprestar agora", "Reservar", "Compra" / preço / "físico|digital", "Comprar livro", "Processando...", "Disponível para empréstimo e compra" / "Disponível para compra; empréstimo bloqueado por multa" / "Sem exemplares disponíveis", aviso "Empréstimo bloqueado: você tem multa pendente." + "Ver minhas multas", "Este navegador não expõe WebGL, então mostramos a capa em 2D.".
@@ -265,10 +267,10 @@ Idioma: pt-BR, exceto as marcas em inglês do catálogo, listadas como estão.
 
 ### Back-office
 - Menu: Dashboard, Livros, Categorias, Empréstimos, Reservas, Vendas, Multas, Usuários; "Configurações"; "Recolher menu"; header "Admin" / "Administrador"; `aria-label` "Abrir menu", "Notificações"; busca "Buscar...".
-- **Dashboard**: erro "Não foi possível carregar o painel." + "Tentar novamente" (skeleton `aria-label` "Carregando painel"); tabela "Estoque crítico" (Livro, Estoque "N un."/"Esgotado", Em empréstimo, Reservas ativas; vazio "Nenhum livro com estoque crítico."); cartões "Total de Livros", "Empréstimos Ativos", "Vendas do Mês", "Usuários"; "Empréstimos por mês" (agregado no banco); alertas "Atenção" com "{n} livro(s) com estoque baixo" — "Físicos com 3 unidades ou menos." e "Vencidos e não devolvidos."; "Livros mais emprestados" (ranking no banco): Livro, Autor, Empréstimos, Unidades, Em aberto; "Empréstimos recentes": Usuário, Livros, Data, Status; vazio "Nenhum empréstimo registrado."; "Total a receber indisponível.".
+- **Dashboard**: cartões sem texto de apoio (removido "dado real da API"); erro "Não foi possível carregar o painel." + "Tentar novamente" (skeleton `aria-label` "Carregando painel"); tabela "Estoque crítico" (Livro, Estoque "N un."/"Esgotado", Em empréstimo, Reservas ativas; vazio "Nenhum livro com estoque crítico."); cartões "Total de Livros", "Empréstimos Ativos", "Vendas do Mês", "Usuários"; "Empréstimos por mês" (agregado no banco); alertas "Atenção" com "{n} livro(s) com estoque baixo" — "Físicos com 3 unidades ou menos." e "Vencidos e não devolvidos."; "Livros mais emprestados" (ranking no banco): Livro, Autor, Empréstimos, Unidades, Em aberto; "Empréstimos recentes": Usuário, Livros, Data, Status; vazio "Nenhum empréstimo registrado."; "Total a receber indisponível.".
 - **Livros**: busca "Buscar por título, autor ou ISBN..."; botões "Aplicar desconto", "Novo livro"; colunas Capa, Título, Autor, Gênero, Ano, ISBN, Formato, Categorias, Preço, Estoque; ações (title) "Ajustar preço", "Editar", "Remover"; confirmar `Remover "{título}"?` / "Remover"; toasts `Livro "{título}" removido.`, "{Desconto|Aumento} de {p}% aplicado em {n} livro(s) (fator {f}).", "Erro ao remover o livro."; vazio "Nenhum livro encontrado."; erro "Não foi possível carregar os livros. O backend está rodando em http://localhost:8080?" + "Tentar novamente"; "Carregando...".
 - **Modal de livro**: "Novo livro" / "Editar livro"; Título *, Autor *, ISBN *, Formato (Físico/Digital), Gênero ("Ex.: Tecnologia"), Ano de publicação ("Ex.: 2008"), URL da capa ("https://.../capa.jpg"), Preço (R$), Estoque, Categorias; erros inline "Informe o título." / "Informe o autor." / "Informe o ISBN."; "Cancelar", "Salvar", "Salvando..."; "Erro ao salvar o livro."
-- **Modal de reajuste**: "Ajustar preços"; Operação (Desconto/Aumento); "Percentual (%)"; "Aplicar em" (Um livro / Uma categoria / Todo o acervo); "Livro", "Categoria", "Selecione..."; "Trecho do título (opcional)" ("Ex.: Java"); "Prévia: {n} livro(s) no escopo." (+ " (entre os 200 primeiros do acervo)"), "{preço} → {novo}", "e mais {n}..."; alerta "Atenção: sem filtro, o reajuste afeta TODO o acervo. Escolha um livro ou uma categoria se quiser limitar o alcance."; "SQL executado no banco: UPDATE books SET price = ROUND(price * {fator}, 2)"; erros "Informe o percentual." / "Informe um percentual entre 0,01% e 90%." / "Selecione o livro." / "Selecione a categoria." / "Não foi possível carregar livros/categorias." / "Erro ao aplicar o ajuste de preço."; "Cancelar", "Aplicar", "Aplicar em todo o acervo", "Aplicando...".
+- **Modal de reajuste**: "Ajustar preços"; Operação (Desconto/Aumento); "Percentual (%)"; "Aplicar em" (Um livro / Uma categoria / Todo o acervo); "Livro", "Categoria", "Selecione..."; "Trecho do título (opcional)" ("Ex.: Java"); "Prévia: {n} livro(s) no escopo." (+ " (entre os 200 primeiros do acervo)"), "{preço} → {novo}", "e mais {n}..."; alerta "Atenção: sem filtro, o reajuste afeta TODO o acervo. Escolha um livro ou uma categoria se quiser limitar o alcance."; bloco recolhido "Detalhes técnicos" com "SQL executado no banco: UPDATE books SET price = ROUND(price * {fator}, 2)"; erros "Informe o percentual." / "Informe um percentual entre 0,01% e 90%." / "Selecione o livro." / "Selecione a categoria." / "Não foi possível carregar livros/categorias." / "Erro ao aplicar o ajuste de preço."; "Cancelar", "Aplicar", "Aplicar em todo o acervo", "Aplicando...".
 - **Categorias**: "Nova categoria"; busca "Buscar categoria..."; colunas Nome, Descrição, Categoria pai ("raiz"); vazio "Nenhuma categoria encontrada."; modal "Nova categoria"/"Editar categoria" com Nome, Descrição, "Categoria pai (opcional)", "Nenhuma (categoria raiz)"; erros "Erro ao salvar a categoria.", "Erro ao remover a categoria.", "Não foi possível carregar as categorias."
 - **Empréstimos**: "Novo empréstimo"; colunas Usuário, Livros, Empréstimo, Previsto, Devolução, Status; ação "Devolver" (title "Registrar devolução"), confirmação com "O estoque dos itens físicos será restaurado."; vazio "Nenhum empréstimo registrado."; erros "Não foi possível carregar os empréstimos. O backend está rodando em http://localhost:8080?" / "Erro ao registrar devolução."; modal: Usuário, "Data prevista (opcional)", Livros, "Adicionar livro", "Selecione um livro...", "(digital)"; "Selecione o usuário.", "Adicione ao menos um livro.", "Erro ao registrar o empréstimo."
 - **Reservas**: "Nova reserva"; colunas Usuário, Livro, Reserva, Expira, Status; "Cancelar reserva" com "O estoque retido pela reserva será liberado."; vazio "Nenhuma reserva registrada."; modal: Usuário, Livro, "Data de expiração (opcional)", "Registrar"; erros "Selecione o usuário e o livro.", "Erro ao registrar a reserva.", "Erro ao cancelar a reserva."
@@ -335,10 +337,9 @@ flowchart LR
 | Qualquer tela do leitor | Logo "BookWise" | `/` |
 | Qualquer tela do leitor | Ícone da sidebar | rota do ícone |
 | Qualquer tela do leitor | Avatar ou "Minha conta" | `/my-account` |
-| Qualquer tela do leitor | Botão "Subscribe" | `/my-account` (sem função de assinatura no back-end) |
 | Qualquer tela do leitor | Seletor "Navegando como" | mesma rota, dados do novo cliente |
 | `/` | Clique no card, banner ou livro da estante | Modal da experiência (sem mudar de rota) |
-| `/` | "view all" / "view less" | Alterna carrossel e grade |
+| `/` | "ver todos" / "ver menos" | Alterna carrossel e grade |
 | `/shelf-3d` | "Abrir detalhe do livro" | `/books/:id` |
 | `/shelf-3d`, `/cover-studio` | Breadcrumb "Catálogo" | `/` |
 | `/books/:id` | "Voltar" | `navigate(-1)` |
