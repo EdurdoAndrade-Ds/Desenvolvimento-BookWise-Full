@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Boxes, RefreshCw } from 'lucide-react';
 import type { Book } from '../../types/api';
+import Breadcrumb from '../../components/Breadcrumb';
 import { booksService } from '../../services/booksService';
 import { ApiError } from '../../services/http';
 import Bookshelf3D, { type SceneSettings } from '../../components/graphics/Bookshelf3D';
@@ -68,6 +69,7 @@ export default function Shelf3DPage() {
 
   return (
     <div className="space-y-6">
+      <Breadcrumb current="Estante 3D" />
       <section className="rounded-3xl bg-gradient-to-r from-slate-900 to-brand-800 px-6 py-8 text-white shadow-lg sm:px-10">
         <p className="mb-2 flex items-center gap-2 text-sm font-medium uppercase tracking-widest text-brand-100">
           <Boxes className="h-4 w-4" />
