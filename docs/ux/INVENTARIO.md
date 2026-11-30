@@ -12,7 +12,7 @@ Layout do back-office: `AppLayout` = `Sidebar` (recolhível, menu móvel) + `Hea
 | Rota | Tela | Componentes | Print |
 |---|---|---|---|
 | `/` | Catálogo | `BookstoreHero` → `BookstoreShelf3D`, busca (form), `CategoryFilterBar`, `BookCarousel` ×2 (Popular, Latest) → `BookCard`, `BestsellerBanner`, paginação, `BookExperienceModal` → `BookViewer3D` | 01–04, 09, 26 |
-| `/books/:id` | Detalhe do livro | `BookCover`, avisos, 3 botões de ação | 05–08, 10 |
+| `/books/:id` | Detalhe do livro | `BookCover`, chips de categoria, avisos, 3 botões de ação | 05–08, 10 |
 | `/my-loans` | Meus empréstimos | `CustomerPage`, selos de status e de prazo, `ListSkeleton`, `ErrorMessage` | 11 |
 | `/my-reservations` | Minhas reservas | idem, botão "Cancelar reserva" | 12 |
 | `/my-fines` | Minhas multas | idem, aviso de total pendente, "Pagar multa" | 13 |
@@ -20,7 +20,7 @@ Layout do back-office: `AppLayout` = `Sidebar` (recolhível, menu móvel) + `Hea
 | `/my-account` | Minha conta | cartão com nome/e-mail, 3 links | — |
 | `/shelf-3d` | Estante 3D | `Breadcrumb`, seletor 1D/2D/3D, `Bookshelf3D` ou `ShelfRaster`, painel de pipeline, painel do livro | 15–17 |
 | `/cover-studio` | Cover Studio | `Breadcrumb`, `HistogramChart`, filtros, upload | 18 |
-| `/adm` | Dashboard | `StatCard` ×4, gráfico de barras mensal, alertas, tabelas | 19 |
+| `/adm` | Dashboard | `StatCard` ×4, gráfico de barras mensal, alertas, tabela de estoque crítico, tabelas, skeleton e erro com retry | 19 |
 | `/adm/books` | Livros | tabela, `BookFormModal`, `PriceAdjustmentModal`, confirmação | 20–24 |
 | `/adm/categories` | Categorias | tabela, `CategoryFormModal` | — |
 | `/adm/loans` | Empréstimos | tabela, `LoanFormModal`, confirmação "Devolver" | 25 |
@@ -36,9 +36,9 @@ Estados do print 27 (seletor de cliente): a lista nativa do `<select>` não apar
 
 ### BookCard (`components/BookCard.tsx`)
 Props: `book: Book`, `variant?: 'card' | 'shelf'` (padrão `card`), `onSelect?: (book) => void`.
-- `card`: capa `h-40`, título (1 linha), autor, preço (`formatCurrency`, ou "Preço sob consulta"), texto "Disponível" / "Esgotado". Borda `cream-200`, raio `2xl`, `shadow-sm`, hover sobe 4px + `shadow-lg`.
+- `card`: capa `h-40`, título (1 linha), autor, selo de formato (Físico brand / Digital violet), preço (`formatCurrency`, ou "Preço sob consulta"), texto "Disponível" / "Esgotado". Borda `cream-200`, raio `2xl`, `shadow-sm`, hover sobe 4px + `shadow-lg`.
 - `shelf`: só capa `h-52` + título + autor (usada no carrossel, 144–160px de largura).
-- Estados: padrão, hover, foco (outline global). Com `onSelect` vira `<button>` (abre a experiência do livro); sem ele, `<Link to="/books/:id">`. Não mostra formato.
+- Estados: padrão, hover, foco (outline global). Com `onSelect` vira `<button>` (abre a experiência do livro); sem ele, `<Link to="/books/:id">`. 
 
 ### BookCover
 Props: `book` (`title`, `isbn`, `coverUrl`), `className`, `iconClassName`, `imageClassName`. Tenta `coverUrl`, depois `covers.openlibrary.org/b/isbn/{isbn}-L.jpg`, depois ícone `BookOpen` sobre gradiente `brand-100 → slate-100` (escuro: `brand-950 → slate-800`).
@@ -236,9 +236,9 @@ Idioma: pt-BR, exceto as marcas em inglês do catálogo, listadas como estão.
 - Sem WebGL: "Este navegador não expõe um contexto WebGL, então a estante 3D não pode ser renderizada." · Sem livros: "Nenhum livro no acervo para montar a estante."
 - Busca: placeholder "find book", `aria-label` "Buscar por título, autor ou ISBN", botão "search". Filtros: chip "All" + nomes das categorias.
 - Seções: "Popular", "Latest", "view all" / "view less", setas "Voltar em {título}" / "Avançar em {título}". Banner: "2023 year 50 most popular bestseller" · "Uma seleção dos títulos mais procurados do acervo BookWise, reunidos para você descobrir sua próxima leitura." · "view out".
-- Card: preço ou "Preço sob consulta"; "Disponível" / "Esgotado".
+- Card: selo "Físico" / "Digital"; preço ou "Preço sob consulta"; "Disponível" / "Esgotado".
 - Estados: skeleton (`aria-label` "Carregando catálogo"); vazio "Nenhum livro encontrado."; erro (mensagem da API ou "Não foi possível carregar o catálogo.") + "Tentar novamente"; paginação "{n} livro(s) · página {p} de {t}", "Anterior", "Próxima".
-- Modal da experiência: "Exploração do livro", `aria-label` "Experiência 3D de {título}", "Fechar experiência do livro", "Sobre o livro", ISBN, Formato, Publicação, "Empréstimo" / "Grátis" / "14 dias · {n} no acervo", "Emprestar agora", "Reservar", "Compra" / preço / "físico|digital", "Comprar livro", "Processando...", "Disponível para empréstimo e compra" / "Sem exemplares disponíveis", "Este navegador não expõe WebGL, então mostramos a capa em 2D.".
+- Modal da experiência: "Exploração do livro", `aria-label` "Experiência 3D de {título}", "Fechar experiência do livro", "Sobre o livro", ISBN, Formato, Publicação, "Empréstimo" / "Grátis" / "14 dias · {n} no acervo", "Emprestar agora", "Reservar", "Compra" / preço / "físico|digital", "Comprar livro", "Processando...", "Disponível para empréstimo e compra" / "Disponível para compra; empréstimo bloqueado por multa" / "Sem exemplares disponíveis", aviso "Empréstimo bloqueado: você tem multa pendente." + "Ver minhas multas", "Este navegador não expõe WebGL, então mostramos a capa em 2D.".
 
 ### Detalhe `/books/:id`
 - "Voltar"; gênero (ou "Acervo BookWise"); título; autor; "ISBN: {isbn} · {ano ou "Ano não informado"} · Físico|Digital"; preço ou "Preço sob consulta"; "{n} disponível(is)" / "Esgotado".
@@ -265,7 +265,7 @@ Idioma: pt-BR, exceto as marcas em inglês do catálogo, listadas como estão.
 
 ### Back-office
 - Menu: Dashboard, Livros, Categorias, Empréstimos, Reservas, Vendas, Multas, Usuários; "Configurações"; "Recolher menu"; header "Admin" / "Administrador"; `aria-label` "Abrir menu", "Notificações"; busca "Buscar...".
-- **Dashboard**: cartões "Total de Livros", "Empréstimos Ativos", "Vendas do Mês", "Usuários"; "Empréstimos por mês" (agregado no banco); alertas "Atenção" com "{n} livro(s) com estoque baixo" — "Físicos com 3 unidades ou menos." e "Vencidos e não devolvidos."; "Livros mais emprestados" (ranking no banco): Livro, Autor, Empréstimos, Unidades, Em aberto; "Empréstimos recentes": Usuário, Livros, Data, Status; vazio "Nenhum empréstimo registrado."; "Total a receber indisponível.".
+- **Dashboard**: erro "Não foi possível carregar o painel." + "Tentar novamente" (skeleton `aria-label` "Carregando painel"); tabela "Estoque crítico" (Livro, Estoque "N un."/"Esgotado", Em empréstimo, Reservas ativas; vazio "Nenhum livro com estoque crítico."); cartões "Total de Livros", "Empréstimos Ativos", "Vendas do Mês", "Usuários"; "Empréstimos por mês" (agregado no banco); alertas "Atenção" com "{n} livro(s) com estoque baixo" — "Físicos com 3 unidades ou menos." e "Vencidos e não devolvidos."; "Livros mais emprestados" (ranking no banco): Livro, Autor, Empréstimos, Unidades, Em aberto; "Empréstimos recentes": Usuário, Livros, Data, Status; vazio "Nenhum empréstimo registrado."; "Total a receber indisponível.".
 - **Livros**: busca "Buscar por título, autor ou ISBN..."; botões "Aplicar desconto", "Novo livro"; colunas Capa, Título, Autor, Gênero, Ano, ISBN, Formato, Categorias, Preço, Estoque; ações (title) "Ajustar preço", "Editar", "Remover"; confirmar `Remover "{título}"?` / "Remover"; toasts `Livro "{título}" removido.`, "{Desconto|Aumento} de {p}% aplicado em {n} livro(s) (fator {f}).", "Erro ao remover o livro."; vazio "Nenhum livro encontrado."; erro "Não foi possível carregar os livros. O backend está rodando em http://localhost:8080?" + "Tentar novamente"; "Carregando...".
 - **Modal de livro**: "Novo livro" / "Editar livro"; Título *, Autor *, ISBN *, Formato (Físico/Digital), Gênero ("Ex.: Tecnologia"), Ano de publicação ("Ex.: 2008"), URL da capa ("https://.../capa.jpg"), Preço (R$), Estoque, Categorias; erros inline "Informe o título." / "Informe o autor." / "Informe o ISBN."; "Cancelar", "Salvar", "Salvando..."; "Erro ao salvar o livro."
 - **Modal de reajuste**: "Ajustar preços"; Operação (Desconto/Aumento); "Percentual (%)"; "Aplicar em" (Um livro / Uma categoria / Todo o acervo); "Livro", "Categoria", "Selecione..."; "Trecho do título (opcional)" ("Ex.: Java"); "Prévia: {n} livro(s) no escopo." (+ " (entre os 200 primeiros do acervo)"), "{preço} → {novo}", "e mais {n}..."; alerta "Atenção: sem filtro, o reajuste afeta TODO o acervo. Escolha um livro ou uma categoria se quiser limitar o alcance."; "SQL executado no banco: UPDATE books SET price = ROUND(price * {fator}, 2)"; erros "Informe o percentual." / "Informe um percentual entre 0,01% e 90%." / "Selecione o livro." / "Selecione a categoria." / "Não foi possível carregar livros/categorias." / "Erro ao aplicar o ajuste de preço."; "Cancelar", "Aplicar", "Aplicar em todo o acervo", "Aplicando...".
@@ -288,7 +288,7 @@ Valores padrão do back-end (`application.yml`, `BusinessProperties`); o front n
 | Estoque | Livro físico baixa estoque ao emprestar/vender; digital não | Catálogo e detalhe: "Disponível"/"Esgotado"; admin mostra "—" para digital; Emprestar e Comprar desabilitados com estoque 0; Reservar continua habilitado |
 | Reserva retém estoque | `reservation.hold-stock = true`; validade 7 dias | Cancelar reserva: "O estoque retido pela reserva será liberado." |
 | Multa | R$ 2,00 por dia de atraso (`fine.per-day`); gerada na devolução ou pela rotina de apuração | "Minhas multas" mostra valor/dia × dias; preço/dia é calculado de `value / daysLate`, não lido da config |
-| Bloqueio por multa | `block-when-fine-pending = true`: sem novo empréstimo nem renovação | Aviso no detalhe do livro antes da ação, botão Emprestar desabilitado; aviso em "Minhas multas". **Não** no modal do catálogo |
+| Bloqueio por multa | `block-when-fine-pending = true`: sem novo empréstimo nem renovação | Aviso no detalhe do livro e no modal do catálogo antes da ação, botão Emprestar desabilitado; aviso em "Minhas multas" |
 | Limites | até 5 empréstimos em aberto e 5 itens por empréstimo (`409`) | Mensagem "Você atingiu o limite de empréstimos em aberto..." (só para o limite em aberto) |
 | Renovação | até 2, +7 dias; não renova atrasado nem com multa | Sem botão de renovar no leitor nem no admin (`loansService.renew` existe e não é usado por nenhuma tela) |
 | Prazo na UI | `LATE` vem do back-end | "Vence em breve" = faltam ≤ 3 dias (regra só do front, `DUE_SOON_DAYS`) |
@@ -359,13 +359,13 @@ Base `/api/v1`. Todas as listas usam `page`, `size`.
 |---|---|
 | Header do leitor (todas) | `GET /users?page=0&size=100` (filtra `READER` no cliente) |
 | `/` | `GET /books?page&size=8&q`, `GET /categories/all`; ao agir no modal: `POST /loans`, `POST /reservations`, `POST /sales` |
-| `/books/:id` | `GET /books/{id}`, `GET /fines?userId&size=100`; `POST /reservations`, `POST /loans`, `POST /sales` |
+| `/books/:id` e modal do catálogo | `GET /books/{id}` (só a página), `GET /fines?userId&size=100`; `POST /reservations`, `POST /loans`, `POST /sales` |
 | `/my-loans` | `GET /loans?userId&size=100` |
 | `/my-reservations` | `GET /reservations?userId&size=100`; `POST /reservations/{id}/cancel` |
 | `/my-fines` | `GET /fines?userId&size=100`; `POST /fines/{id}/pay` |
 | `/my-purchases` | `GET /sales?userId&size=100` |
 | `/shelf-3d`, `/cover-studio` | `GET /books?page=0&size=60` e `size=40` |
-| `/adm` | `GET /reports/summary`, `/reports/loans-by-month`, `/reports/top-books`, `GET /loans?size=5` |
+| `/adm` | `GET /reports/summary`, `/reports/loans-by-month`, `/reports/top-books`, `/reports/low-stock`, `GET /loans?size=5` |
 | `/adm/books` | `GET /books?q`; `DELETE /books/{id}`; modal de livro: `GET /categories/all`, `POST /books`, `PUT /books/{id}`; reajuste: `GET /books?size=200`, `GET /categories/all`, `POST /books/price-adjustments` |
 | `/adm/categories` | `GET /categories?q`, `GET /categories/all` (modal), `POST`, `PUT /categories/{id}`, `DELETE /categories/{id}` |
 | `/adm/loans` | `GET /loans`; `POST /loans/{id}/return`; modal: `GET /users`, `GET /books`, `POST /loans` |
@@ -374,4 +374,4 @@ Base `/api/v1`. Todas as listas usam `page`, `size`.
 | `/adm/fines` | `GET /fines`; `POST /fines/{id}/pay` |
 | `/adm/users` | `GET /users?q`, `POST /users`, `PUT /users/{id}`, `DELETE /users/{id}` |
 | `/adm/settings` | `GET /schema` (aba Banco de dados, via `schemaService`) |
-Serviços sem tela: `loansService.renew` (`POST /loans/{id}/renew`), `reservationsService.convertToLoan` (`POST /reservations/{id}/convert`), `reportsService.lowStock` e `topBorrowers`, `getById` de vários recursos.
+Serviços sem tela: `loansService.renew` (`POST /loans/{id}/renew`), `reservationsService.convertToLoan` (`POST /reservations/{id}/convert`), `reportsService.topBorrowers`, `getById` de vários recursos.
