@@ -113,28 +113,24 @@ export default function DashboardPage() {
           label="Total de Livros"
           value={summary?.totalBooks ?? '—'}
           icon={BookOpen}
-          hint="dado real da API"
           accent="bg-brand-100 text-brand-700 dark:bg-brand-600/20 dark:text-brand-300"
         />
         <StatCard
           label="Empréstimos Ativos"
           value={summary?.activeLoans ?? '—'}
           icon={ArrowLeftRight}
-          hint="dado real da API"
           accent="bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
         />
         <StatCard
           label="Vendas do Mês"
           value={summary === null ? '—' : formatCurrency(summary.monthSalesTotal)}
           icon={ShoppingCart}
-          hint="dado real da API"
           accent="bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
         />
         <StatCard
           label="Usuários"
           value={summary?.totalUsers ?? '—'}
           icon={Users}
-          hint="dado real da API"
           accent="bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300"
         />
       </div>
