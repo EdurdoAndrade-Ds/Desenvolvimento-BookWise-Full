@@ -46,6 +46,14 @@ export default function BookFormModal({ onClose, onSaved, book }: BookFormModalP
   const [categories, setCategories] = useState<Category[]>([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  const fieldErrors = {
+    title: form.title.trim() === '' ? 'Informe o título.' : null,
+    author: form.author.trim() === '' ? 'Informe o autor.' : null,
+    isbn: form.isbn.trim() === '' ? 'Informe o ISBN.' : null,
+  };
+  const hasFieldErrors = Object.values(fieldErrors).some(Boolean);
 
   useEffect(() => {
     categoriesService
@@ -78,6 +86,8 @@ export default function BookFormModal({ onClose, onSaved, book }: BookFormModalP
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitted(true);
+    if (hasFieldErrors) return;
     setSaving(true);
     setError(null);
     try {
@@ -110,25 +120,23 @@ export default function BookFormModal({ onClose, onSaved, book }: BookFormModalP
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 px-6 py-5">
           {error && (
             <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
               {error}
             </div>
           )}
 
-          <Field label="Título">
+          <Field label="Título" required error={submitted ? fieldErrors.title : null}>
             <input
-              required
               value={form.title}
               onChange={(e) => update('title', e.target.value)}
               className={inputClass}
             />
           </Field>
 
-          <Field label="Autor">
+          <Field label="Autor" required error={submitted ? fieldErrors.author : null}>
             <input
-              required
               value={form.author}
               onChange={(e) => update('author', e.target.value)}
               className={inputClass}
@@ -136,9 +144,8 @@ export default function BookFormModal({ onClose, onSaved, book }: BookFormModalP
           </Field>
 
           <div className="grid grid-cols-2 gap-4">
-            <Field label="ISBN">
+            <Field label="ISBN" required error={submitted ? fieldErrors.isbn : null}>
               <input
-                required
                 value={form.isbn}
                 onChange={(e) => update('isbn', e.target.value)}
                 className={inputClass}
@@ -260,13 +267,32 @@ export default function BookFormModal({ onClose, onSaved, book }: BookFormModalP
 const inputClass =
   'w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100';
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
+function Field({
+  label,
+  children,
+  required,
+  error,
+}: {
+  label: string;
+  children: React.ReactNode;
+  required?: boolean;
+  error?: string | null;
+}) {
   return (
     <label className="block">
       <span className="mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300">
         {label}
+        {required && <span aria-hidden="true"> *</span>}
       </span>
       {children}
+      {error && (
+        <span
+          role="alert"
+          className="mt-1 block text-xs font-medium text-red-700 dark:text-red-300"
+        >
+          {error}
+        </span>
+      )}
     </label>
   );
 }
