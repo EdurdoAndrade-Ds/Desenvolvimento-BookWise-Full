@@ -14,13 +14,13 @@ Por isso quatro tarefas propostas foram ajustadas ao que existe nas telas e no c
 |---|---|---|---|
 | T1 | Achar Código Limpo pela busca ou pela categoria e abrir a página do livro | Achar Código Limpo pela Estante 3D e abrir a página dele | No catálogo, clicar num card abre uma janela da experiência do livro (`BookExperienceModal`), não a página `/books/1`. A página só abre pela Estante 3D ("Abrir detalhe do livro"). Também não há frame de busca ou categoria com Código Limpo (a busca capturada é "machado"). |
 | T2 | Escolher o cliente Marina e pedir o livro emprestado | Escolher o cliente Carlos Pereira e pedir Código Limpo emprestado | A Marina tem multa pendente (R$ 20,00), então o app bloqueia o empréstimo (frame 06-07). O frame de sucesso (06-04) é do Carlos. O bloqueio da Marina fica como tela de apoio. |
-| T3 | Abrir Minhas multas e pagar a multa pendente | Igual, começando na Minha conta da Marina | Existe. Não há frame "depois de pagar": o app recarrega a mesma tela. Ver o limite abaixo. |
+| T3 | Abrir Minhas multas e pagar a multa pendente | Igual, começando na Minha conta da Marina | Existe. O frame de sucesso `05-11-pago` é a captura real de Minhas multas depois do clique em "Pagar multa" (multa de R$ 20,00 como "Paga", sem o aviso de pendência). |
 | T4 | Abrir Meus empréstimos e dizer qual está atrasado | Igual, mais uma pergunta de múltipla escolha | Existe. A resposta é dada numa pergunta do Maze, porque nenhum empréstimo é clicável. |
 
 Limites que afetam a leitura dos resultados:
 
 - T1: no caminho feito a mão, o participante precisa clicar no livro certo dentro da estante desenhada (só Código Limpo está ligado). No app real há um passo a mais (selecionar o livro e depois "Abrir detalhe do livro"); o protótipo junta os dois, como o `prototipo.json` já faz.
-- T3: a tela de sucesso (05-11) é a mesma tela em que a missão passa no meio. No Maze, defina o sucesso pelo caminho completo (Minha conta, Multas, clique em "Pagar multa") e não só por chegar à tela. Se o Maze não permitir, crie no Figma uma cópia do frame 05-11 só para ser o fim (pendência: não foi criada, para não inventar tela fora do pacote).
+- T3: a tela de sucesso é `05-11-pago` (`teste-maze/telas/05-11-pago.png`), gerada por `tools/figma-staging/capture-t3.mjs`: clique real em "Pagar multa" na tela da Marina, com a API simulada marcando a multa 201 como paga, no mesmo tamanho do frame 05-11 (1440x900, escala 2), sem editar imagem. Ela não faz parte do `manifest.json` do figma-staging (por isso não há HTML dela). No Figma, importe-a como um frame à parte.
 
 ## Estrutura do estudo no Maze
 
@@ -46,7 +46,7 @@ Todas as missões usam o protótipo no tamanho de tela de computador (1440x900).
 |---|---|---|---|---|
 | T1 | `05-01` Catálogo | Você quer ler o livro "Código Limpo". Encontre esse livro e abra a página dele. | `05-01` → `05-14` → `05-06` | `05-06` Detalhe do livro |
 | T2 | `06-02` Detalhe do livro, sem cliente | Você está na página do livro "Código Limpo", mas ainda não disse quem é. Escolha o cliente "Carlos Pereira" no topo da página e peça o livro emprestado. | `06-02` → `05-06` → `06-04` | `06-04` Empréstimo realizado com sucesso |
-| T3 | `05-13` Minha conta (Marina Souza) | Você é a Marina e esqueceu uma multa. Abra "Minhas multas" e pague a multa que está pendente. | `05-13` → `05-11` → `05-11` (clique em "Pagar multa") | `05-11` Minhas multas |
+| T3 | `05-13` Minha conta (Marina Souza) | Você é a Marina e esqueceu uma multa. Abra "Minhas multas" e pague a multa que está pendente. | `05-13` → `05-11` → `05-11-pago` (clique em "Pagar multa") | `05-11-pago` Minhas multas, multa paga |
 | T4 | `05-13` Minha conta (Marina Souza) | Você é a Marina. Abra "Meus empréstimos" e veja qual livro está atrasado. | `05-13` → `05-09` | `05-09` Meus empréstimos, mais a resposta certa na pergunta abaixo |
 
 Cliques esperados, com o nome exato da área clicável (ver `teste-maze/fluxos.json`):
@@ -55,7 +55,7 @@ Cliques esperados, com o nome exato da área clicável (ver `teste-maze/fluxos.j
 |---|---|---|
 | T1 | `05-01`: Menu lateral: Estante 3D → `05-14` | `05-14`: Livro: Código Limpo (estante) → `05-06` |
 | T2 | `06-02`: Navegando como → `05-06` | `05-06`: Emprestar → `06-04` |
-| T3 | `05-13`: Menu lateral: Multas → `05-11` | `05-11`: Pagar multa → `05-11` |
+| T3 | `05-13`: Menu lateral: Multas → `05-11` | `05-11`: Pagar multa → `05-11-pago` |
 | T4 | `05-13`: Meus empréstimos → `05-09` | (sem segundo clique) |
 
 Pergunta de múltipla escolha da T4 (logo depois de chegar em `05-09`):
@@ -72,10 +72,10 @@ As áreas clicáveis de todas estão em `teste-maze/hotspots.json`. As de apoio 
 |---|---|---|
 | T1 | `05-01`, `05-14`, `05-06` | `05-05` (janela do livro, ao clicar num card), `05-15` (estante em 2D), `05-04` (catálogo com busca) |
 | T2 | `06-02`, `05-06`, `06-04` | `06-01` (lista de clientes aberta), `06-07` (empréstimo bloqueado por multa) |
-| T3 | `05-13`, `05-11` | `05-09`, `05-10`, `05-12` (menu lateral) |
+| T3 | `05-13`, `05-11`, `05-11-pago` | `05-09`, `05-10`, `05-12` (menu lateral) |
 | T4 | `05-13`, `05-09` | `05-10`, `05-12`, `05-11` (menu lateral) |
 
-Também estão no kit `05-16` (Cover Studio), porque o menu lateral leva a ele. Total: 16 telas, todas com `id`, PNG e HTML conferidos no `manifest.json`.
+Também estão no kit `05-16` (Cover Studio), porque o menu lateral leva a ele. Total: 17 telas. As 16 originais têm `id`, PNG e HTML conferidos no `manifest.json`; a 17ª (`05-11-pago`) é captura própria do kit.
 
 ### Escala de clareza (depois de cada missão)
 

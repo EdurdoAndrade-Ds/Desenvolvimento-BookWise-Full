@@ -23,7 +23,7 @@ const REGRAS = {
   '05-04': { 'Navegando como': '06-01' },
   '05-05': { 'Fechar experiência do livro': '05-01' },
   '05-06': { 'Voltar': '05-01', 'Emprestar': '06-04' },
-  '05-11': { 'Pagar multa': '05-11' }, // a lista recarrega na mesma tela com a multa paga
+  '05-11': { 'Pagar multa': '05-11-pago' }, // tela de sucesso da T3 (capture-t3.mjs)
   '05-14': { '2D': '05-15', 'Livro: Código Limpo (estante)': '05-06' },
   '05-15': { '3D': '05-14', 'Livro: Código Limpo (estante)': '05-06' },
   '06-01': { 'Opção: Marina Souza': '05-01', 'Opção: Carlos Pereira': '05-01', 'Opção: Beatriz Lima': '05-01' },
@@ -111,6 +111,9 @@ function rotuloDe(e) {
     await page.close();
   }
   await browser.close();
+  // 05-11-pago: captura propria (capture-t3.mjs), mesma moldura de 05-11 sem o botao "Pagar multa".
+  const base = saida.telas['05-11'];
+  saida.telas['05-11-pago'] = { ...base, estado: 'depois de clicar em Pagar multa (todas pagas)', png: 'telas/05-11-pago.png', origem: 'captura real: clique em "Pagar multa" com a API simulada (tools/figma-staging/capture-t3.mjs); fora do manifest', hotspots: base.hotspots.filter((x) => x.rotulo !== 'Pagar multa') };
   fs.writeFileSync(path.join(__dirname, 'hotspots.json'), JSON.stringify(saida, null, 2) + '\n');
   console.log('hotspots.json gerado:', Object.entries(saida.telas).map(([k, v]) => k + '=' + v.hotspots.length).join(' '));
 })();

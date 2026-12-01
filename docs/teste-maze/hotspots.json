@@ -1262,7 +1262,7 @@
           "y": 255,
           "largura": 102,
           "altura": 36,
-          "destino": "05-11"
+          "destino": "05-11-pago"
         },
         {
           "rotulo": "Voltar ao catálogo",
@@ -2691,6 +2691,134 @@
           "destino": "05-01"
         }
       ]
+    },
+    "05-11-pago": {
+      "nome": "Minhas multas",
+      "estado": "depois de clicar em Pagar multa (todas pagas)",
+      "rota": "/my-fines",
+      "png": "telas/05-11-pago.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ],
+      "origem": "captura real: clique em \"Pagar multa\" com a API simulada (tools/figma-staging/capture-t3.mjs); fora do manifest"
     }
   }
 }

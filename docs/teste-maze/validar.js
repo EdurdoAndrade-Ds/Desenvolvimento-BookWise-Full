@@ -7,10 +7,17 @@ const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'figma-st
 const erros = [];
 let nHot = 0, nDest = 0;
 for (const [id, t] of Object.entries(h)) {
+  // Telas com `origem` (ex.: 05-11-pago) sao capturas proprias do kit: nao estao no manifest nem tem HTML.
+  const propria = Boolean(t.origem);
   const m = manifest.find((x) => x.id === id);
-  if (!m) erros.push(`${id}: fora do manifest`);
+  if (!m && !propria) erros.push(`${id}: fora do manifest`);
   if (!fs.existsSync(path.join(__dirname, t.png))) erros.push(`${id}: PNG copiado nao existe`);
-  if (!fs.existsSync(path.join(__dirname, '..', 'figma-staging', 'html', id + '.html'))) erros.push(`${id}: HTML nao existe`);
+  else if (propria) {
+    const b = fs.readFileSync(path.join(__dirname, t.png)); // cabecalho PNG: largura/altura em pixels (dpr 2)
+    const base = h[t.mesmoTamanhoDe || '05-11'];
+    if (b.readUInt32BE(16) / 2 !== base.largura || b.readUInt32BE(20) / 2 !== base.altura) erros.push(`${id}: tamanho diferente de ${t.mesmoTamanhoDe || '05-11'}`);
+  }
+  if (!propria && !fs.existsSync(path.join(__dirname, '..', 'figma-staging', 'html', id + '.html'))) erros.push(`${id}: HTML nao existe`);
   for (const x of t.hotspots) {
     nHot++;
     if (x.x < 0 || x.y < 0 || x.x + x.largura > t.largura + 200 || x.y + x.altura > t.altura) erros.push(`${id}: "${x.rotulo}" fora do quadro`);
