@@ -65,6 +65,18 @@ export const tick = (page, ms) => page.clock.runFor(ms);
 
 /** Serializa a página atual como HTML autocontido. */
 export async function serializePage(page, title) {
+  // Imagens locais (capas SVG) viram data: para o HTML abrir sozinho.
+  await page.evaluate(async () => {
+    for (const img of document.querySelectorAll('img[src]')) {
+      const src = img.getAttribute('src');
+      if (src.startsWith('data:')) continue;
+      const r = await fetch(src);
+      const buf = new Uint8Array(await r.arrayBuffer());
+      let bin = '';
+      for (const b of buf) bin += String.fromCharCode(b);
+      img.setAttribute('src', `data:${r.headers.get('content-type') ?? 'image/svg+xml'};base64,${btoa(bin)}`);
+    }
+  });
   const data = await page.evaluate(() => {
     const css = [...document.styleSheets]
       .flatMap((sheet) => {

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { coverSvg, isbnFromCoverUrl } from './covers.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURES_DIR = path.resolve(HERE, '../fixtures');
@@ -48,6 +49,18 @@ export async function installApiMock(page, fixtures, scenario = {}, { appOrigin 
   await page.route('**/*', async (route) => {
     const req = route.request();
     const url = new URL(req.url());
+    // Capas: SVG local. A URL pública do OpenLibrary é respondida aqui e nunca sai da máquina.
+    const isCover = url.host === appHost ? url.pathname.startsWith('/covers/') : url.hostname === 'covers.openlibrary.org';
+    if (isCover) {
+      const isbn = isbnFromCoverUrl(url);
+      const book = fixtures.books.find((b) => b.isbn === isbn);
+      return route.fulfill({
+        status: 200,
+        contentType: 'image/svg+xml',
+        headers: { 'access-control-allow-origin': '*' },
+        body: coverSvg(book ?? { isbn: isbn ?? '0000', title: 'Livro', author: '' }),
+      });
+    }
     if (url.host !== appHost) {
       blocked.push(req.url());
       return route.abort();
