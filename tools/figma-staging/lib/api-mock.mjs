@@ -1,0 +1,126 @@
+// API simulada via page.route(): serve só fixtures, nunca chama back-end real e bloqueia
+// qualquer host que não seja a origem do front.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+export const FIXTURES_DIR = path.resolve(HERE, '../fixtures');
+
+export function loadFixtures(dir = FIXTURES_DIR) {
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(dir, `${name}.json`), 'utf8'));
+  return {
+    books: read('books'),
+    categories: read('categories'),
+    users: read('users'),
+    loans: read('loans'),
+    fines: read('fines'),
+    reservations: read('reservations'),
+    sales: read('sales'),
+    reports: read('reports'),
+  };
+}
+
+function paginate(all, url) {
+  const size = Number(url.searchParams.get('size') ?? 20);
+  const number = Number(url.searchParams.get('page') ?? 0);
+  return {
+    content: all.slice(number * size, number * size + size),
+    meta: {
+      page: number,
+      size,
+      totalElements: all.length,
+      totalPages: Math.max(1, Math.ceil(all.length / size)),
+    },
+  };
+}
+
+/**
+ * Instala o roteador. `scenario`:
+ *  - empty: caminhos (ex.: '/sales') que devolvem lista vazia
+ *  - fail: { 'GET /loans': { status, message } } força erro em "MÉTODO caminho"
+ *  - delay: { 'GET /books': Promise } segura a resposta até a promessa resolver
+ */
+export async function installApiMock(page, fixtures, scenario = {}, { appOrigin }) {
+  const blocked = [];
+  const appHost = new URL(appOrigin).host;
+
+  await page.route('**/*', async (route) => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.host !== appHost) {
+      blocked.push(req.url());
+      return route.abort();
+    }
+    if (!url.pathname.startsWith('/api/v1')) return route.continue();
+
+    const method = req.method();
+    const p = url.pathname.replace('/api/v1', '');
+    const key = `${method} ${p}`;
+    const json = (body, status = 200) =>
+      route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
+
+    if (scenario.delay?.[key]) await scenario.delay[key];
+    if (scenario.fail?.[key]) {
+      const { status, message } = scenario.fail[key];
+      return json({ message }, status);
+    }
+
+    const { books, categories, users, loans, fines, reservations, sales, reports } = fixtures;
+    const list = (all) => json(paginate(scenario.empty?.includes(p) ? [] : all, url));
+    const userId = url.searchParams.get('userId');
+    const byUser = (all) => (userId ? all.filter((x) => x.userId === Number(userId)) : all);
+
+    if (p === '/books' && method === 'GET') {
+      const q = (url.searchParams.get('q') ?? '').toLowerCase();
+      return list(
+        books.filter((b) => !q || [b.title, b.author, b.isbn].some((v) => v.toLowerCase().includes(q))),
+      );
+    }
+    const bookId = p.match(/^\/books\/(\d+)$/);
+    if (bookId && method === 'GET') {
+      const found = books.find((b) => b.id === Number(bookId[1]));
+      return found ? json(found) : json({ message: 'Livro nao encontrado' }, 404);
+    }
+    if (bookId && method === 'PUT') return json(books.find((b) => b.id === Number(bookId[1])));
+    if (bookId && method === 'DELETE') return route.fulfill({ status: 204 });
+    if (p === '/books' && method === 'POST') return json(books[0], 201);
+    if (p === '/books/price-adjustments' && method === 'POST') {
+      return json({ type: 'DISCOUNT', percentage: 8, factor: 0.92, updatedBooks: 3 });
+    }
+
+    if (p === '/categories/all') return json(categories);
+    if (p === '/categories' && method === 'GET') {
+      return list(categories.map((c) => ({ ...c, parentId: null, parentName: null })));
+    }
+    if (p === '/users' && method === 'GET') return list(users);
+
+    if (p === '/loans' && method === 'GET') return list(byUser(loans));
+    if (p === '/loans' && method === 'POST') return json({ ...loans[4], id: 107 }, 201);
+    if (/^\/loans\/\d+\/return$/.test(p)) return json({ ...loans[0], status: 'RETURNED' });
+
+    if (p === '/fines' && method === 'GET') {
+      const name = users.find((u) => u.id === Number(userId))?.name;
+      return list(userId ? fines.filter((f) => f.userName === name) : fines);
+    }
+    if (/^\/fines\/\d+\/pay$/.test(p)) return json({ ...fines[0], paymentStatus: 'PAID' });
+
+    if (p === '/reservations' && method === 'GET') return list(byUser(reservations));
+    if (p === '/reservations' && method === 'POST') return json(reservations[0], 201);
+    if (/^\/reservations\/\d+\/cancel$/.test(p)) return json({ ...reservations[0], status: 'CANCELLED' });
+
+    if (p === '/sales' && method === 'GET') return list(byUser(sales));
+    if (p === '/sales' && method === 'POST') return json(sales[3], 201);
+    if (/^\/sales\/\d+\/cancel$/.test(p)) return json({ ...sales[0], status: 'CANCELLED' });
+
+    if (p === '/reports/summary') return json(reports.summary);
+    if (p === '/reports/top-books') return json(reports.topBooks);
+    if (p === '/reports/loans-by-month') return json(reports.loansByMonth);
+    if (p === '/reports/low-stock') return json(reports.lowStock);
+    if (p === '/reports/top-borrowers') return json(reports.topBorrowers);
+
+    return json({ message: `Rota simulada ausente: ${method} ${p}` }, 404);
+  });
+
+  return { blocked };
+}

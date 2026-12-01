@@ -1,0 +1,42 @@
+[
+  {
+    "id": 301,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "bookId": 3,
+    "bookTitle": "Padrões de Projeto",
+    "reserveDate": "2026-11-28",
+    "expirationDate": "2026-12-05",
+    "status": "ACTIVE"
+  },
+  {
+    "id": 302,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "bookId": 6,
+    "bookTitle": "Duna",
+    "reserveDate": "2026-11-10",
+    "expirationDate": "2026-11-17",
+    "status": "EXPIRED"
+  },
+  {
+    "id": 303,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "bookId": 2,
+    "bookTitle": "Domain-Driven Design",
+    "reserveDate": "2026-10-31",
+    "expirationDate": "2026-11-07",
+    "status": "FULFILLED"
+  },
+  {
+    "id": 304,
+    "userId": 4,
+    "userName": "Beatriz Lima",
+    "bookId": 11,
+    "bookTitle": "Refatoração",
+    "reserveDate": "2026-11-29",
+    "expirationDate": "2026-12-06",
+    "status": "ACTIVE"
+  }
+]
