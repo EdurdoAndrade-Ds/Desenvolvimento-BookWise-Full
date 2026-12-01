@@ -42,9 +42,9 @@ test('lista livros paginada a partir das fixtures', async () => {
 test('qualquer outro host é bloqueado e registrado', async () => {
   const page = fakePage();
   const mock = await installApiMock(page, fixtures, {}, { appOrigin: APP });
-  const r = await call(page, 'GET', 'https://covers.openlibrary.org/b/isbn/1-L.jpg');
+  const r = await call(page, 'GET', 'https://fonts.googleapis.com/css2?family=Playfair+Display');
   assert.equal(r.kind, 'abort');
-  assert.deepEqual(mock.blocked, ['https://covers.openlibrary.org/b/isbn/1-L.jpg']);
+  assert.deepEqual(mock.blocked, ['https://fonts.googleapis.com/css2?family=Playfair+Display']);
 });
 
 test('arquivos do próprio front passam direto', async () => {
