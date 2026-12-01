@@ -2,42 +2,63 @@
 
 Última atualização: 2026-12-01 · Branch: `claude-figma-transferencia` (base: `claude-figma-staging-unificado`, 94 telas com PNG)
 
-## Situação: BLOQUEADO POR LIMITE DO MCP DO FIGMA (nada foi criado no Figma)
+## Resultado
 
-- Arquivo Figma do BookWise: **ainda não criado** (`create_new_file` não foi chamado).
-- Conta: plano **Starter** ("Eduardo Andrade's team", `team::1348733087192806897`, assento Full, admin).
-- Um `use_figma` de leitura (no arquivo do E-Commerce) voltou com
-  `You've reached the Figma MCP tool call limit on the Starter plan.`
-- Conforme a regra do orçamento, **parei no primeiro erro de limite**, sem nova tentativa e sem loop.
+- **Arquivo Figma:** https://www.figma.com/design/WafdVweIRn6yvlwsiB2nJd ("BookWise — UX e UI", equipe "Eduardo Andrade's team", plano student)
+- **Páginas: 3, não 12.** O plano student não limita páginas, mas as conexões de protótipo do Figma só funcionam entre frames da mesma página, e o fluxo do BookWise cruza as seções 05 a 08. Para manter o protótipo clicável (64 ligações) e igual ao arquivo do E-Commerce, usei 3 páginas com seções numeradas de 01 a 12: `Capa, Pesquisa e Arquitetura` (01 a 03), `Design System` (04) e `Telas e Protótipos` (05 a 12). Se quiser as 12 páginas do modelo TripPlan, o protótipo precisaria ser desfeito.
+- O ambiente da sessão liberou `mcp.figma.com` para o envio dos PNGs (ambiente "Portfólio UX (BookWise e E-Commerce)").
 
-## Chamadas ao MCP do Figma gastas nesta sessão
+## Fase 1: fundação (nativa)
 
-Contadas na sessão inteira (as duas pastas foram trabalhadas juntas): `whoami` ok, `create_session` ok, `get_figma_skill` ok, `use_figma` bloqueado = 4 chamadas. Nenhuma no BookWise. Fases 1 a 5: 0 chamadas.
+- Variáveis: `Marca` (14: brand 50 a 950 e cream 50 a 300), `Cores` (41 semânticas com os modos **Claro** e **Escuro**), `Espaçamento` (15) e `Raio` (7), valores de `tokens.json`. Os valores escuros dos selos usam a composição sobre slate-900 registrada em `tokens.json > contrast`. As semânticas `bg/*`, `text/*`, `border/*` e `alert/*` foram mapeadas a partir das classes `dark:` do `components.md` (a escolha do cinza de cada superfície é minha, ver divergências).
+- Estilos de texto: DM Sans em 8 tamanhos (xs a 4xl) x 4 pesos (Regular, Medium, Semibold, Bold) e **Playfair Display só em 2xl, 3xl e 4xl** (usada só em `BookExperienceModal` e `BookstoreHero`). Estilos de sombra sm, base, lg, xl e 2xl.
+- Componentes (um por linha do `components.md`, com as variantes reais): Button (7 tipos x 4 estados = 28), Input (4 estados x 2 formatos), Pill (6 tons), BookCard (card e shelf x disponível e esgotado), StatCard (3 tendências), ListItem, Message (erro, aviso, vazio, carregando), ThemeToggle, NavItem (leitor e admin x 3 estados), Sidebar (leitor, admin expandida e recolhida), Header (leitor e admin x desktop e mobile), Footer, Breadcrumb, CategoryChip (5 cores x ativo), FormChip, Pagination, Modal (formulário e confirmação), Toast, TableRow e BestsellerBanner. Nada foi desenhado para o que o app não tem (Stepper, carrinho, login, checkout em passos, Button.tsx).
+- Fora dos componentes: os canvases 3D (`BookstoreShelf3D`, `BookViewer3D` etc.) ficam só como PNG; os ícones `lucide` são quadrados de espaço reservado; a capa do BookCard é um bloco de cor (a capa real é imagem ou gradiente).
 
-## Onde retomar
+## O que ficou nativo (Fase 2, 11 telas, com componentes e variáveis)
 
-1. `whoami` e uma leitura simples; se limite de novo, parar.
-2. `create_new_file` "BookWise" (design, `planKey` `team::1348733087192806897`) e `create_session` com a chave devolvida. Registrar o link aqui.
-3. **Fase 1:** coleção de cores com modos Claro e Escuro a partir de `tokens.json`, variáveis de espaçamento e raio, estilos de texto com DM Sans (Playfair Display só onde `components.md`/`tokens.json` mostrarem uso), e um componente por linha do `components.md` com as variantes reais. Não desenhar o que o app não tem: o `manifest.json` (`naoCapturavel`) e o `README.md` listam Stepper, carrinho, modal de login e checkout em passos como inexistentes.
-4. **Fase 2:** 12 telas nativas (proposta, tudo do manifest): 05-01, 05-03 (escuro), 05-06, 05-08 (esgotado), 05-09, 06-01, 06-05, 06-06 (erro de estoque), 06-07 (bloqueio por multa), 07-02 (vazio), 08-01 e 08-02 (mobile claro e escuro).
-5. **Fase 3:** demais telas com PNG, frame `id nome`, PNG travado (escalar a 50%, o PNG é 2x). Seções 09 e 12 só texto; seção 10 com `[X]`; seção 11 usa os 6 pares do manifest (11-01 a 11-06, "antes" de `05271e3`, PNGs já gerados).
-6. **Fase 4:** conexões de `prototipo.json`; destinos só de referência ficam pendentes.
-7. **Fase 5:** conferência por seção e contraste (`tokens.json`).
-8. Páginas: plano Starter limita a 3 páginas; usar 3 páginas e seções 01 a 12 (confirmar na primeira leitura).
+05-06, 05-08 (esgotado), 05-09, 05-11 (multa pendente e paga), 05-18, 05-26 (**tema escuro**, modo Escuro da coleção `Cores`), 06-07 (empréstimo bloqueado por multa), 07-02 (catálogo, vazio), 07-11 (vazio), 07-12 (erro) e 08-05 (mobile). O PNG segue dentro de cada frame como camada `PNG referência id`, travada e oculta. Textos vêm do HTML do pacote.
 
-Estado por fase: Fase 1 pendente · Fase 2 pendente · Fase 3 pendente · Fase 4 pendente · Fase 5 pendente.
+Divergências conhecidas nas nativas: a vitrine 3D da home (05-01 a 05-04, 07-02) é só a casca de texto na 07-02; os cards de livro não mostram capa; a barra lateral usa ícones de espaço reservado.
 
-## Inventário do pacote (conferido localmente)
+## O que ficou como referência (PNG travado)
+
+77 telas das seções 05 a 08, mais 12 frames da seção 11 (6 pares: "Antes" de `05271e3` e "Depois" com o PNG da tela correspondente). Todos com nome `id nome (estado)`.
+
+Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado inventado) e 12 (4 quadros de handoff). As seções 01 a 03 têm só título e a nota "sem entrada no pacote: [X]".
+
+## Protótipo (Fase 4)
+
+64 ligações do `prototipo.json` (ON_CLICK, NAVIGATE), 0 pendentes (todos os destinos têm frame). Cada ligação é um retângulo tracejado "Gatilho → destino: texto" empilhado no canto superior esquerdo do frame de origem, porque o pacote não traz coordenadas dos botões. **Mover cada retângulo para cima do botão certo.** Ponto de partida: 05-01.
+
+## Conferência (Fase 5)
+
+- Estrutura: 88 frames de tela com PNG, 100 camadas de referência com imagem (88 telas + 12 da seção 11), 0 fora da seção, 0 nome fora do padrão, 0 preenchimentos soltos nas nativas.
+- Corrigido: frames internos dos componentes com fundo branco padrão (35, apareciam no tema escuro); selos e rodapé do 08-05 no mobile.
+- Contraste: 81 pares de `tokens.json > contrast`: os 74 pares com duas cores legíveis batem com os valores do pacote e nenhum falha o mínimo (`passa: true` em todos); 7 linhas têm o par em formato que o parser não separa (corpo, foco e rótulos do modal do livro) e ficam só com o valor do pacote. Mais 52 pares texto/fundo das variáveis `Cores` criadas (Claro e Escuro): todos acima de 4,5:1.
+- Prints conferidos: 05-09, 05-26, 05-06, seção 08 inteira, 08-05.
+
+## Chamadas ao MCP do Figma (contagem manual da sessão)
+
+| Fase | Chamadas |
+|---|---|
+| Arquivo e sessão (`create_new_file`, `create_session`) | 2 |
+| Fase 1 fundação (1 variáveis/estilos + 2 componentes) | 3 |
+| Fase 2 telas nativas | 2 |
+| Fase 3 demais telas (1 criação + 2 `upload_assets`) | 3 |
+| Fase 4 protótipo | 1 |
+| Fase 5 conferência e ajustes | 6 |
+| Total | 17 |
+
+(Mais 10 chamadas de pré-voo e tentativas bloqueadas no arquivo do E-Commerce, contadas lá.)
+
+## Inventário do pacote
 
 94 PNGs: seção 05 = 26, 06 = 23, 07 = 27, 08 = 12, 11 = 6. Seções 09 (5), 10 (4) e 12 (4) são referências sem imagem. Aviso do `README.md`: `frontend/src/context/` tem `CurrentCustomerContext.tsx` e `currentCustomerContext.ts` (só diferem na caixa); não mexi no código do app.
 
-## Nativo / referência / pendente
-
-- Nativo: nada. Referência: nada. Pendente por limite: tudo.
-
 ## Observação sobre o processo
 
-As skills `superpowers:*` não existem neste ambiente; o plano foi feito direto, sem subagentes, porque as chamadas ao Figma gastam o mesmo limite da conta.
+As skills `superpowers:*` não existem neste ambiente. O plano foi feito direto, sem subagentes, porque as chamadas ao Figma gastam o mesmo limite da conta.
 
 ## Segunda tentativa (2026-12-01, após verificação do status educacional)
 
