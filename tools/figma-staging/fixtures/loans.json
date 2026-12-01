@@ -1,0 +1,104 @@
+[
+  {
+    "id": 101,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 4,
+        "bookTitle": "Dom Casmurro",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-11-26",
+    "dueDate": "2026-12-10",
+    "returnDate": null,
+    "renewalCount": 0,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 102,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 7,
+        "bookTitle": "Fundação",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-11-18",
+    "dueDate": "2026-12-02",
+    "returnDate": null,
+    "renewalCount": 1,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 103,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 1,
+        "bookTitle": "Código Limpo",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-11-06",
+    "dueDate": "2026-11-20",
+    "returnDate": null,
+    "renewalCount": 0,
+    "status": "LATE"
+  },
+  {
+    "id": 104,
+    "userId": 2,
+    "userName": "Marina Souza",
+    "items": [
+      {
+        "bookId": 9,
+        "bookTitle": "Grande Sertão: Veredas",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-10-01",
+    "dueDate": "2026-10-15",
+    "returnDate": "2026-10-13",
+    "renewalCount": 0,
+    "status": "RETURNED"
+  },
+  {
+    "id": 105,
+    "userId": 3,
+    "userName": "Carlos Pereira",
+    "items": [
+      {
+        "bookId": 10,
+        "bookTitle": "Hábitos Atômicos",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-11-27",
+    "dueDate": "2026-12-11",
+    "returnDate": null,
+    "renewalCount": 0,
+    "status": "ACTIVE"
+  },
+  {
+    "id": 106,
+    "userId": 4,
+    "userName": "Beatriz Lima",
+    "items": [
+      {
+        "bookId": 6,
+        "bookTitle": "Duna",
+        "quantity": 1
+      }
+    ],
+    "loanDate": "2026-11-15",
+    "dueDate": "2026-11-29",
+    "returnDate": null,
+    "renewalCount": 0,
+    "status": "LATE"
+  }
+]
