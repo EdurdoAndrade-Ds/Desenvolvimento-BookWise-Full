@@ -8,7 +8,7 @@ import { capturaveis } from './screens.mjs';
 import { newScreenPage, saveScreen } from './capture-core.mjs';
 
 // WebGL por software (SwiftShader) + flags que tiram a variação de rasterização entre rodadas.
-const GL_ARGS = [
+export const GL_ARGS = [
   '--use-angle=swiftshader',
   '--enable-unsafe-swiftshader',
   '--ignore-gpu-blocklist',

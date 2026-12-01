@@ -41,9 +41,11 @@ function paginate(all, url) {
  *  - empty: caminhos (ex.: '/sales') que devolvem lista vazia
  *  - fail: { 'GET /loans': { status, message } } força erro em "MÉTODO caminho"
  *  - delay: { 'GET /books': Promise } segura a resposta até a promessa resolver
+ *  - paidFines: true faz o POST /fines/:id/pay valer: as listagens seguintes devolvem a multa como PAID
  */
 export async function installApiMock(page, fixtures, scenario = {}, { appOrigin }) {
   const blocked = [];
+  const paidFines = new Set();
   const appHost = new URL(appOrigin).host;
 
   await page.route('**/*', async (route) => {
@@ -114,9 +116,15 @@ export async function installApiMock(page, fixtures, scenario = {}, { appOrigin 
 
     if (p === '/fines' && method === 'GET') {
       const name = users.find((u) => u.id === Number(userId))?.name;
-      return list(userId ? fines.filter((f) => f.userName === name) : fines);
+      const visiveis = userId ? fines.filter((f) => f.userName === name) : fines;
+      return list(visiveis.map((f) => (paidFines.has(f.id) ? { ...f, paymentStatus: 'PAID', paymentDate: '2026-11-30' } : f)));
     }
-    if (/^\/fines\/\d+\/pay$/.test(p)) return json({ ...fines[0], paymentStatus: 'PAID' });
+    const finePay = p.match(/^\/fines\/(\d+)\/pay$/);
+    if (finePay) {
+      const fine = fines.find((f) => f.id === Number(finePay[1])) ?? fines[0];
+      if (scenario.paidFines) paidFines.add(fine.id);
+      return json({ ...fine, paymentStatus: 'PAID', paymentDate: '2026-11-30' });
+    }
 
     if (p === '/reservations' && method === 'GET') return list(byUser(reservations));
     if (p === '/reservations' && method === 'POST') return json(reservations[0], 201);
