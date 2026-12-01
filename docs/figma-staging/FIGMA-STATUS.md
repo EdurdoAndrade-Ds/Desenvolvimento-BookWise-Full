@@ -25,7 +25,9 @@ Divergências conhecidas nas nativas: a vitrine 3D da home (05-01 a 05-04, 07-02
 
 77 telas das seções 05 a 08, mais 12 frames da seção 11 (6 pares: "Antes" de `05271e3` e "Depois" com o PNG da tela correspondente). Todos com nome `id nome (estado)`.
 
-Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado inventado) e 12 (4 quadros de handoff). ## Seções 01 a 03 (Capa, UX Research, Arquitetura)
+Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado inventado) e 12 (4 quadros de handoff).
+
+## Seções 01 a 03 (Capa, UX Research, Arquitetura)
 
 Montadas com conteúdo real do repositório (`README.md`, `docs/ux/INVENTARIO.md`, `docs/ux/AUDITORIA.md`, `docs/ux/BookWise-UX.pptx`), sem inventar dado:
 
