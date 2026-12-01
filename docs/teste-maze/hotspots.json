@@ -1,0 +1,2714 @@
+{
+  "versao": 1,
+  "unidade": "pixels CSS do frame; x,y a partir do topo esquerdo da página",
+  "telas": {
+    "05-01": {
+      "nome": "Catálogo",
+      "estado": "padrão",
+      "rota": "/",
+      "png": "telas/05-01.png",
+      "largura": 1440,
+      "altura": 2351,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": "06-01"
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: Buscar por título, autor ou ISBN",
+          "tipo": "campo",
+          "x": 232,
+          "y": 924,
+          "largura": 949,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Buscar",
+          "tipo": "botão",
+          "x": 1193,
+          "y": 925,
+          "largura": 111,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Todos",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Tecnologia",
+          "tipo": "botão",
+          "x": 328,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Romance",
+          "tipo": "botão",
+          "x": 424,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Ficção científica",
+          "tipo": "botão",
+          "x": 520,
+          "y": 1010,
+          "largura": 80,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Clássicos",
+          "tipo": "botão",
+          "x": 624,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Negócios",
+          "tipo": "botão",
+          "x": 720,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "ver todos",
+          "tipo": "botão",
+          "x": 1138,
+          "y": 1138,
+          "largura": 62,
+          "altura": 20,
+          "destino": null,
+          "destinoForaDoKit": "05-02"
+        },
+        {
+          "rotulo": "Voltar em Populares",
+          "tipo": "botão",
+          "x": 1208,
+          "y": 1126,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Avançar em Populares",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 1126,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Código Limpo",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Domain-Driven Design",
+          "tipo": "botão",
+          "x": 412,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": "05-05"
+        },
+        {
+          "rotulo": "Livro: Padrões de Projeto",
+          "tipo": "botão",
+          "x": 592,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Dom Casmurro",
+          "tipo": "botão",
+          "x": 772,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Memórias Póstumas de Brás Cubas",
+          "tipo": "botão",
+          "x": 952,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Duna",
+          "tipo": "botão",
+          "x": 1132,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Fundação",
+          "tipo": "botão",
+          "x": 1312,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Ver livro",
+          "tipo": "botão",
+          "x": 272,
+          "y": 1686,
+          "largura": 103,
+          "altura": 40,
+          "destino": null
+        },
+        {
+          "rotulo": "ver todos",
+          "tipo": "botão",
+          "x": 1138,
+          "y": 1842,
+          "largura": 62,
+          "altura": 20,
+          "destino": null,
+          "destinoForaDoKit": "05-02"
+        },
+        {
+          "rotulo": "Voltar em Mais recentes",
+          "tipo": "botão",
+          "x": 1208,
+          "y": 1830,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Avançar em Mais recentes",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 1830,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: O Alienista",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Fundação",
+          "tipo": "botão",
+          "x": 412,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Duna",
+          "tipo": "botão",
+          "x": 592,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Memórias Póstumas de Brás Cubas",
+          "tipo": "botão",
+          "x": 772,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Dom Casmurro",
+          "tipo": "botão",
+          "x": 952,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Padrões de Projeto",
+          "tipo": "botão",
+          "x": 1132,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Domain-Driven Design",
+          "tipo": "botão",
+          "x": 1312,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": "05-05"
+        },
+        {
+          "rotulo": "Anterior",
+          "tipo": "botão",
+          "x": 1124,
+          "y": 2190,
+          "largura": 87,
+          "altura": 44,
+          "destino": null,
+          "desabilitado": true
+        },
+        {
+          "rotulo": "Próxima",
+          "tipo": "botão",
+          "x": 1219,
+          "y": 2190,
+          "largura": 85,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 2307,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-04": {
+      "nome": "Catálogo",
+      "estado": "filtros ativos (busca + categoria)",
+      "rota": "/",
+      "png": "telas/05-04.png",
+      "largura": 1440,
+      "altura": 2267,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": "06-01"
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: Buscar por título, autor ou ISBN",
+          "tipo": "campo",
+          "x": 232,
+          "y": 924,
+          "largura": 949,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Buscar",
+          "tipo": "botão",
+          "x": 1193,
+          "y": 925,
+          "largura": 111,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Todos",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Tecnologia",
+          "tipo": "botão",
+          "x": 328,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Romance",
+          "tipo": "botão",
+          "x": 424,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Ficção científica",
+          "tipo": "botão",
+          "x": 520,
+          "y": 1010,
+          "largura": 80,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Clássicos",
+          "tipo": "botão",
+          "x": 624,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "Negócios",
+          "tipo": "botão",
+          "x": 720,
+          "y": 1010,
+          "largura": 72,
+          "altura": 72,
+          "destino": null
+        },
+        {
+          "rotulo": "ver todos",
+          "tipo": "botão",
+          "x": 1138,
+          "y": 1138,
+          "largura": 62,
+          "altura": 20,
+          "destino": null,
+          "destinoForaDoKit": "05-02"
+        },
+        {
+          "rotulo": "Voltar em Populares",
+          "tipo": "botão",
+          "x": 1208,
+          "y": 1126,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Avançar em Populares",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 1126,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Dom Casmurro",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Memórias Póstumas de Brás Cubas",
+          "tipo": "botão",
+          "x": 412,
+          "y": 1186,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Ver livro",
+          "tipo": "botão",
+          "x": 272,
+          "y": 1686,
+          "largura": 103,
+          "altura": 40,
+          "destino": null
+        },
+        {
+          "rotulo": "ver todos",
+          "tipo": "botão",
+          "x": 1138,
+          "y": 1842,
+          "largura": 62,
+          "altura": 20,
+          "destino": null,
+          "destinoForaDoKit": "05-02"
+        },
+        {
+          "rotulo": "Voltar em Mais recentes",
+          "tipo": "botão",
+          "x": 1208,
+          "y": 1830,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Avançar em Mais recentes",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 1830,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Memórias Póstumas de Brás Cubas",
+          "tipo": "botão",
+          "x": 232,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Livro: Dom Casmurro",
+          "tipo": "botão",
+          "x": 412,
+          "y": 1890,
+          "largura": 160,
+          "altura": 252,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 2223,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-05": {
+      "nome": "Modal da experiência do livro",
+      "estado": "padrão (3D, fechado)",
+      "rota": "/",
+      "png": "telas/05-05.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Fechar experiência do livro",
+          "tipo": "botão",
+          "x": 1168,
+          "y": 125,
+          "largura": 40,
+          "altura": 40,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-06": {
+      "nome": "Detalhe do livro",
+      "estado": "disponível (estoque 8)",
+      "rota": "/books/1",
+      "png": "telas/05-06.png",
+      "largura": 1440,
+      "altura": 932,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar",
+          "tipo": "botão",
+          "x": 232,
+          "y": 108,
+          "largura": 62,
+          "altura": 20,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Reservar",
+          "tipo": "botão",
+          "x": 689,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Emprestar",
+          "tipo": "botão",
+          "x": 884,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": "06-04"
+        },
+        {
+          "rotulo": "Comprar",
+          "tipo": "botão",
+          "x": 1080,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "destinoForaDoKit": "06-05"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 888,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-09": {
+      "nome": "Meus empréstimos",
+      "estado": "selos de status e de prazo",
+      "rota": "/my-loans",
+      "png": "telas/05-09.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-10": {
+      "nome": "Minhas reservas",
+      "estado": "lista com status",
+      "rota": "/my-reservations",
+      "png": "telas/05-10.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Cancelar reserva",
+          "tipo": "botão",
+          "x": 1146,
+          "y": 186,
+          "largura": 137,
+          "altura": 38,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-11": {
+      "nome": "Minhas multas",
+      "estado": "multa pendente e paga",
+      "rota": "/my-fines",
+      "png": "telas/05-11.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Pagar multa",
+          "tipo": "botão",
+          "x": 1181,
+          "y": 255,
+          "largura": 102,
+          "altura": 36,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-12": {
+      "nome": "Minhas compras",
+      "estado": "lista com status",
+      "rota": "/my-purchases",
+      "png": "telas/05-12.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-13": {
+      "nome": "Minha conta",
+      "estado": "padrão",
+      "rota": "/my-account",
+      "png": "telas/05-13.png",
+      "largura": 1440,
+      "altura": 900,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Meus empréstimos",
+          "tipo": "link",
+          "x": 232,
+          "y": 330,
+          "largura": 158,
+          "altura": 38,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Minhas reservas",
+          "tipo": "link",
+          "x": 402,
+          "y": 330,
+          "largura": 140,
+          "altura": 38,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Minhas compras",
+          "tipo": "link",
+          "x": 555,
+          "y": 330,
+          "largura": 143,
+          "altura": 38,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 856,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "05-14": {
+      "nome": "Estante 3D",
+      "estado": "modo 3D",
+      "rota": "/shelf-3d",
+      "png": "telas/05-14.png",
+      "largura": 1440,
+      "altura": 1137,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Catálogo",
+          "tipo": "link",
+          "x": 232,
+          "y": 108,
+          "largura": 59,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "1D",
+          "tipo": "botão",
+          "x": 321,
+          "y": 425,
+          "largura": 40,
+          "altura": 34,
+          "destino": null
+        },
+        {
+          "rotulo": "2D",
+          "tipo": "botão",
+          "x": 369,
+          "y": 425,
+          "largura": 44,
+          "altura": 34,
+          "destino": "05-15"
+        },
+        {
+          "rotulo": "3D",
+          "tipo": "botão",
+          "x": 421,
+          "y": 426,
+          "largura": 42,
+          "altura": 32,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: range",
+          "tipo": "campo",
+          "x": 1001,
+          "y": 485,
+          "largura": 286,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: range",
+          "tipo": "campo",
+          "x": 1001,
+          "y": 542,
+          "largura": 286,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: range",
+          "tipo": "campo",
+          "x": 1001,
+          "y": 599,
+          "largura": 286,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: checkbox",
+          "tipo": "campo",
+          "x": 1271,
+          "y": 634,
+          "largura": 16,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: checkbox",
+          "tipo": "campo",
+          "x": 1271,
+          "y": 666,
+          "largura": 16,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Campo: checkbox",
+          "tipo": "campo",
+          "x": 1271,
+          "y": 698,
+          "largura": 16,
+          "altura": 16,
+          "destino": null
+        },
+        {
+          "rotulo": "Restaurar padrões",
+          "tipo": "botão",
+          "x": 1001,
+          "y": 728,
+          "largura": 286,
+          "altura": 38,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 1093,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Livro: Código Limpo (estante)",
+          "tipo": "canvas",
+          "x": 458,
+          "y": 576,
+          "largura": 39,
+          "altura": 173,
+          "destino": "05-06",
+          "origem": "manual (canvas)"
+        }
+      ]
+    },
+    "05-15": {
+      "nome": "Estante 3D",
+      "estado": "modo 2D",
+      "rota": "/shelf-3d",
+      "png": "telas/05-15.png",
+      "largura": 1440,
+      "altura": 1137,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Catálogo",
+          "tipo": "link",
+          "x": 232,
+          "y": 108,
+          "largura": 59,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "1D",
+          "tipo": "botão",
+          "x": 321,
+          "y": 425,
+          "largura": 40,
+          "altura": 34,
+          "destino": null
+        },
+        {
+          "rotulo": "2D",
+          "tipo": "botão",
+          "x": 369,
+          "y": 426,
+          "largura": 42,
+          "altura": 32,
+          "destino": null
+        },
+        {
+          "rotulo": "3D",
+          "tipo": "botão",
+          "x": 419,
+          "y": 425,
+          "largura": 44,
+          "altura": 34,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 1093,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Livro: Código Limpo (estante)",
+          "tipo": "canvas",
+          "x": 457,
+          "y": 557,
+          "largura": 39,
+          "altura": 185,
+          "destino": "05-06",
+          "origem": "manual (canvas)"
+        }
+      ]
+    },
+    "05-16": {
+      "nome": "Cover Studio",
+      "estado": "padrão",
+      "rota": "/cover-studio",
+      "png": "telas/05-16.png",
+      "largura": 1440,
+      "altura": 1053,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Catálogo",
+          "tipo": "link",
+          "x": 232,
+          "y": 108,
+          "largura": 59,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1001,
+          "y": 487,
+          "largura": 286,
+          "altura": 38,
+          "destino": null
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1001,
+          "y": 657,
+          "largura": 286,
+          "altura": 38,
+          "destino": null
+        },
+        {
+          "rotulo": "RGB",
+          "tipo": "botão",
+          "x": 1246,
+          "y": 773,
+          "largura": 41,
+          "altura": 26,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 1011,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "06-01": {
+      "nome": "Identificação do cliente (no lugar de login)",
+      "estado": "seletor \"Navegando como\" aberto",
+      "rota": "/",
+      "png": "telas/06-01.png",
+      "largura": 740,
+      "altura": 260,
+      "hotspots": [
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 400,
+          "y": 20,
+          "largura": 152,
+          "altura": 94,
+          "destino": null
+        },
+        {
+          "rotulo": "Opção: Navegando como...",
+          "tipo": "opção",
+          "x": 413,
+          "y": 28,
+          "largura": 126,
+          "altura": 19,
+          "destino": null,
+          "origem": "manual (opções do select não têm caixa no DOM)"
+        },
+        {
+          "rotulo": "Opção: Marina Souza",
+          "tipo": "opção",
+          "x": 413,
+          "y": 47,
+          "largura": 126,
+          "altura": 19,
+          "destino": "05-01",
+          "origem": "manual (opções do select não têm caixa no DOM)"
+        },
+        {
+          "rotulo": "Opção: Carlos Pereira",
+          "tipo": "opção",
+          "x": 413,
+          "y": 66,
+          "largura": 126,
+          "altura": 19,
+          "destino": "05-01",
+          "origem": "manual (opções do select não têm caixa no DOM)"
+        },
+        {
+          "rotulo": "Opção: Beatriz Lima",
+          "tipo": "opção",
+          "x": 413,
+          "y": 85,
+          "largura": 126,
+          "altura": 19,
+          "destino": "05-01",
+          "origem": "manual (opções do select não têm caixa no DOM)"
+        }
+      ]
+    },
+    "06-02": {
+      "nome": "Detalhe do livro",
+      "estado": "sem cliente selecionado (ações desabilitadas)",
+      "rota": "/books/1",
+      "png": "telas/06-02.png",
+      "largura": 1440,
+      "altura": 932,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": "05-06"
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar",
+          "tipo": "botão",
+          "x": 232,
+          "y": 108,
+          "largura": 62,
+          "altura": 20,
+          "destino": null
+        },
+        {
+          "rotulo": "Reservar",
+          "tipo": "botão",
+          "x": 689,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "desabilitado": true
+        },
+        {
+          "rotulo": "Emprestar",
+          "tipo": "botão",
+          "x": 884,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "desabilitado": true
+        },
+        {
+          "rotulo": "Comprar",
+          "tipo": "botão",
+          "x": 1080,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "desabilitado": true,
+          "destinoForaDoKit": "06-05"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 888,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "06-04": {
+      "nome": "Empréstimo",
+      "estado": "sucesso: \"Empréstimo realizado com sucesso.\"",
+      "rota": "/books/1",
+      "png": "telas/06-04.png",
+      "largura": 1440,
+      "altura": 1010,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar",
+          "tipo": "botão",
+          "x": 232,
+          "y": 108,
+          "largura": 62,
+          "altura": 20,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Reservar",
+          "tipo": "botão",
+          "x": 689,
+          "y": 806,
+          "largura": 183,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Emprestar",
+          "tipo": "botão",
+          "x": 884,
+          "y": 806,
+          "largura": 183,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Comprar",
+          "tipo": "botão",
+          "x": 1080,
+          "y": 806,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "destinoForaDoKit": "06-05"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 966,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    },
+    "06-07": {
+      "nome": "Empréstimo",
+      "estado": "bloqueado por multa pendente",
+      "rota": "/books/1",
+      "png": "telas/06-07.png",
+      "largura": 1440,
+      "altura": 932,
+      "hotspots": [
+        {
+          "rotulo": "Menu lateral: Avatar (Minha conta)",
+          "tipo": "link",
+          "x": 26,
+          "y": 24,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Menu lateral: Catálogo",
+          "tipo": "link",
+          "x": 26,
+          "y": 92,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Menu lateral: Empréstimos",
+          "tipo": "link",
+          "x": 26,
+          "y": 144,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-09"
+        },
+        {
+          "rotulo": "Menu lateral: Reservas",
+          "tipo": "link",
+          "x": 26,
+          "y": 196,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-10"
+        },
+        {
+          "rotulo": "Menu lateral: Compras",
+          "tipo": "link",
+          "x": 26,
+          "y": 248,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-12"
+        },
+        {
+          "rotulo": "Menu lateral: Multas",
+          "tipo": "link",
+          "x": 26,
+          "y": 300,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Menu lateral: Estante 3D",
+          "tipo": "link",
+          "x": 26,
+          "y": 352,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-14"
+        },
+        {
+          "rotulo": "Menu lateral: Cover Studio",
+          "tipo": "link",
+          "x": 26,
+          "y": 404,
+          "largura": 44,
+          "altura": 44,
+          "destino": "05-16"
+        },
+        {
+          "rotulo": "BookWise",
+          "tipo": "link",
+          "x": 232,
+          "y": 28,
+          "largura": 122,
+          "altura": 28,
+          "destino": "05-01"
+        },
+        {
+          "rotulo": "Minha conta",
+          "tipo": "link",
+          "x": 944,
+          "y": 20,
+          "largura": 104,
+          "altura": 44,
+          "destino": "05-13"
+        },
+        {
+          "rotulo": "Navegando como",
+          "tipo": "seletor",
+          "x": 1084,
+          "y": 20,
+          "largura": 168,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Ativar tema escuro",
+          "tipo": "botão",
+          "x": 1260,
+          "y": 20,
+          "largura": 44,
+          "altura": 44,
+          "destino": null
+        },
+        {
+          "rotulo": "Voltar",
+          "tipo": "botão",
+          "x": 232,
+          "y": 108,
+          "largura": 62,
+          "altura": 20,
+          "destino": null
+        },
+        {
+          "rotulo": "Ver minhas multas",
+          "tipo": "link",
+          "x": 726,
+          "y": 680,
+          "largura": 125,
+          "altura": 18,
+          "destino": "05-11"
+        },
+        {
+          "rotulo": "Reservar",
+          "tipo": "botão",
+          "x": 689,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null
+        },
+        {
+          "rotulo": "Emprestar",
+          "tipo": "botão",
+          "x": 884,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "desabilitado": true
+        },
+        {
+          "rotulo": "Comprar",
+          "tipo": "botão",
+          "x": 1080,
+          "y": 728,
+          "largura": 183,
+          "altura": 46,
+          "destino": null,
+          "destinoForaDoKit": "06-05"
+        },
+        {
+          "rotulo": "Voltar ao catálogo",
+          "tipo": "link",
+          "x": 709,
+          "y": 888,
+          "largura": 117,
+          "altura": 20,
+          "destino": "05-01"
+        }
+      ]
+    }
+  }
+}
