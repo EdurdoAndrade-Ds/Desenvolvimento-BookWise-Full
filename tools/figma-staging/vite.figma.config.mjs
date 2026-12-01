@@ -7,7 +7,8 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
-const front = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
+const front =
+  process.env.FIGMA_STAGING_FRONTEND ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend');
 const require = createRequire(path.join(front, 'package.json'));
 const react = require('@vitejs/plugin-react');
 

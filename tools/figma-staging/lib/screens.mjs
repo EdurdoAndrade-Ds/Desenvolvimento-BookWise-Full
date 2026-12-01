@@ -60,7 +60,7 @@ const confirmar = async (page, rotulo) => {
 const catalogo = (o = {}) => ({ cliente: CARLOS, canvas: true, ...o });
 const base = '/';
 
-export const SCREENS = [
+const RAW = [
   // ---------------------------------------------------------------- 05
   tela('05-01', SECOES.s05, 'Catálogo', 'padrão', base, 'Abrir / com cliente Carlos Pereira (localStorage bookwise-current-customer-id=3).', catalogo()),
   tela('05-02', SECOES.s05, 'Catálogo', 'grade "ver todos" com livros esgotados', base, 'Em / clicar em "ver todos" em Populares: a grade usa BookCard completo (Disponível / Esgotado). Estoque 0 em Padrões de Projeto e Refatoração (fixtures/books.json).', catalogo({ depois: async (p) => { await p.getByRole('button', { name: 'ver todos' }).first().click(); await p.getByText('Esgotado').first().waitFor(); }, notas: 'O card não tem estado "últimas unidades": só Disponível ou Esgotado. Estoque baixo aparece no detalhe (05-07) e no admin (05-17, 05-18).' })),
@@ -171,18 +171,19 @@ export const SCREENS = [
     id, secao: SECOES.s10, nome: '[X]', estado: '[X]', rota: '[X]', viewport: '[X]', como: '[X]', notas: '[X]',
   })),
 
-  // ---------------------------------------------------------------- 11 (pares antes/depois já documentados)
+  // ---------------------------------------------------------------- 11 (Antes: commit 05271e3; Depois: tela atual)
+  // `herda`: rota, cliente, viewport e cenário vêm da tela "Depois"; `esperar`/`depois` são do código antigo.
   ...[
-    ['11-01', 'Texto "Disponível"/"Esgotado" do card', '05-02', 'INVENTARIO §4: 3,77:1 e 3,76:1 (falha) → 5,48:1 e 6,47:1.'],
-    ['11-02', 'Selo "Cancelada"', '05-12', 'INVENTARIO §4: 3,86:1 → 11,87:1.'],
-    ['11-03', 'Selo "Pendente" (multa e venda)', '05-11', 'INVENTARIO §4: 4,51:1 → 6,37:1.'],
-    ['11-04', 'Botão Comprar (emerald)', '05-06', 'INVENTARIO §4: emerald-600 3,77:1 → emerald-700 5,48:1.'],
-    ['11-05', 'Alerta de reajuste global', '06-21', 'INVENTARIO §3 e §4: texto âmbar sobre amber-50 passa a amber-900 (8,75:1).'],
-    ['11-06', 'Selos de prazo do empréstimo', '05-09', 'INVENTARIO §2: selo novo "No prazo / Vence em / Atrasado há".'],
-  ].map(([id, nome, depois, ref]) => ({
-    id, secao: SECOES.s11, nome, estado: 'depois = captura atual; antes não capturado', rota: '—', viewport: '—',
-    como: `Depois: tela ${depois}. Antes: código anterior à branch docs/ux, sem captura (ver README).`,
-    notas: `${ref} Par antes/depois só documentado em texto; o PNG do "antes" não foi gerado.`,
+    ['11-01', 'Texto "Disponível"/"Esgotado" do card', '05-02', 'INVENTARIO §4: 3,77:1 e 3,76:1 (falha) → 5,48:1 e 6,47:1.', 'Código Limpo', async (p) => { await waitCanvas(p); }],
+    ['11-02', 'Selo "Cancelada"', '05-12', 'INVENTARIO §4: 3,86:1 → 11,87:1.', 'Hábitos Atômicos'],
+    ['11-03', 'Selo "Pendente" (multa e venda)', '05-11', 'INVENTARIO §4: 4,51:1 → 6,37:1.', 'Pagamento pendente'],
+    ['11-04', 'Botão Comprar (emerald)', '05-06', 'INVENTARIO §4: emerald-600 3,77:1 → emerald-700 5,48:1.', 'Código Limpo'],
+    ['11-05', 'Alerta de reajuste global', '06-21', 'INVENTARIO §3 e §4: texto âmbar sobre amber-50 passa a amber-900 (8,75:1).', 'Código Limpo', async (p) => { await botao(p, 'Aplicar desconto').click(); await settle(p, 800); }],
+    ['11-06', 'Selos de prazo do empréstimo', '05-09', 'INVENTARIO §2: selo novo "No prazo / Vence em / Atrasado há".', /Dom Casmurro|Duna|Fundação|Código Limpo/],
+  ].map(([id, nome, depois, ref, esperar, acao]) => ({
+    id, secao: SECOES.s11, nome, estado: `antes (código de 05271e3); depois = ${depois}`, antes: true, herda: depois, esperar, acao,
+    como: `Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela ${depois}.`,
+    notas: `${ref}${id === '11-01' ? ' No código antigo a home só tinha a vitrine 3D (sem grade de cards com Disponível/Esgotado); o "Antes" é essa home.' : ''} Par: "Antes" = 05271e3; "Depois" = ${depois}.`,
   })),
 
   // ---------------------------------------------------------------- 12 (handoff)
@@ -197,6 +198,24 @@ export const SCREENS = [
   })),
 ];
 
+/** Telas "Antes" herdam rota/cliente/viewport/cenário do "Depois" e ganham prep próprio. */
+export const SCREENS = RAW.map((s) => {
+  if (!s.herda) return s;
+  const d = RAW.find((x) => x.id === s.herda);
+  const { esperar, acao, herda, ...resto } = s;
+  return {
+    ...d,
+    ...resto,
+    tema: d.tema,
+    async prep(page) {
+      if (esperar instanceof RegExp) await page.getByText(esperar).first().waitFor({ timeout: 60_000 });
+      else await aguardaTexto(page, esperar);
+      if (acao) await acao(page);
+      await settle(page, 300);
+    },
+  };
+});
+
 /** O que foi pedido e o front não tem. Vai para TELAS.md, manifest e PR. */
 export const NAO_CAPTURAVEL = [
   { item: 'Drawer do carrinho (vazio e com itens)', motivo: 'Não existe carrinho no front: "Comprar" cria a venda direto (BookDetailPage). Não há rota, estado nem componente.' },
@@ -209,7 +228,7 @@ export const NAO_CAPTURAVEL = [
   { item: 'Meus pedidos com modal de cancelar', motivo: 'Minhas compras (05-12) não tem cancelamento; "Cancelar reserva" em Minhas reservas é direto, sem modal. O modal de cancelar existe só no admin (06-11, 06-15).' },
   { item: 'Sessão expirada', motivo: 'Sem sessão nem token: http.ts não trata 401. Não há tela nem estado para forçar.' },
   { item: 'Estado "últimas unidades" no catálogo', motivo: 'O card só distingue Disponível e Esgotado. A contagem baixa aparece no detalhe (05-07) e no admin.' },
-  { item: 'Antes (PNG) da seção 11', motivo: 'Exigiria subir versões antigas do código; fora do escopo (não se altera nem se compara código do app).' },
 ];
 
-export const capturaveis = () => SCREENS.filter((s) => typeof s.prep === 'function');
+export const capturaveis = ({ antes = false } = {}) =>
+  SCREENS.filter((s) => typeof s.prep === 'function' && Boolean(s.antes) === antes);

@@ -70,3 +70,17 @@ test('toda captura tem rota e prep executável', () => {
     assert.equal(typeof s.prep, 'function', s.id);
   }
 });
+
+test('seção 11: as 6 entradas têm captura "Antes" e aparecem no manifest com PNG e HTML', async () => {
+  const { capturaveis, SCREENS } = await import('../lib/screens.mjs');
+  const { buildManifest } = await import('../lib/docs.mjs');
+  assert.deepEqual(capturaveis({ antes: true }).map((s) => s.id), ['11-01', '11-02', '11-03', '11-04', '11-05', '11-06']);
+  assert.ok(capturaveis().every((s) => !s.antes));
+  const m = buildManifest().telas.filter((t) => t.id.startsWith('11-'));
+  assert.equal(m.length, 6);
+  for (const t of m) {
+    assert.equal(t.png, `png/${t.id}.png`);
+    assert.equal(t.html, `html/${t.id}.html`);
+  }
+  assert.ok(SCREENS.length > 80);
+});

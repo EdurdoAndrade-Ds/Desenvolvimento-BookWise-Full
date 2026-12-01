@@ -22,7 +22,7 @@ const GL_ARGS = [
   '--num-raster-threads=1',
 ];
 
-export async function runCapture({ outDir, only = null, log = console.log }) {
+export async function runCapture({ outDir, only = null, antes = false, log = console.log }) {
   const { chromium } = loadPlaywright();
   const fixtures = loadFixtures();
   const server = await startFront();
@@ -31,7 +31,7 @@ export async function runCapture({ outDir, only = null, log = console.log }) {
   const falhas = [];
   const bloqueados = new Set();
   try {
-    for (const screen of capturaveis()) {
+    for (const screen of capturaveis({ antes })) {
       if (only && !only.includes(screen.id)) continue;
       const cenario = typeof screen.cenario === 'function' ? screen.cenario() : screen.cenario;
       const { context, page, mock } = await newScreenPage(browser, fixtures, { ...screen, cenario });
@@ -51,6 +51,8 @@ export async function runCapture({ outDir, only = null, log = console.log }) {
         feitas.push(screen.id);
         log(`ok   ${screen.id} ${screen.nome} (${screen.estado})`);
       } catch (e) {
+        if (process.env.FIGMA_STAGING_DEBUG) console.error('erros de página:', erros.join(' | '), '| url:', page.url());
+        if (process.env.FIGMA_STAGING_DEBUG) await page.screenshot({ path: path.join(process.env.FIGMA_STAGING_DEBUG, `${screen.id}.png`) }).catch(() => {});
         falhas.push({ id: screen.id, erro: String(e.message).split('\n')[0] });
         log(`FALHA ${screen.id}: ${String(e.message).split('\n')[0]}`);
       } finally {

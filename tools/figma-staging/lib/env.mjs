@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '../../..');
-export const FRONTEND = path.join(ROOT, 'frontend');
+/** FIGMA_STAGING_FRONTEND aponta para outro checkout do front (só nas capturas "Antes"). */
+export const FRONTEND = process.env.FIGMA_STAGING_FRONTEND ?? path.join(ROOT, 'frontend');
 export const OUT_DIR = path.join(ROOT, 'docs/figma-staging');
 export const PORT = 5199;
 export const APP_ORIGIN = `http://localhost:${PORT}`;

@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { OUT_DIR } from './lib/env.mjs';
 import { runCapture } from './lib/run-capture.mjs';
+import { capturarAntes } from './lib/antes.mjs';
 import { hashDir, diffHashes } from './lib/hash.mjs';
 
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'figma-staging-'));
@@ -12,8 +13,10 @@ const dirs = [path.join(base, 'rodada1'), path.join(base, 'rodada2')];
 const resultados = [];
 for (const [i, outDir] of dirs.entries()) {
   console.log(`\n== rodada ${i + 1} ==`);
-  resultados.push(await runCapture({ outDir, log: () => {} }));
-  const r = resultados[i];
+  const atual = await runCapture({ outDir, log: () => {} });
+  const antes = await capturarAntes({ outDir }); // front de 05271e3 em worktree temporário (removido ao fim)
+  const r = { ...atual, feitas: [...atual.feitas, ...antes.feitas], falhas: [...atual.falhas, ...antes.falhas] };
+  resultados.push(r);
   console.log(`${r.feitas.length} telas, ${r.falhas.length} falha(s)`);
   r.falhas.forEach((f) => console.log(` - ${f.id}: ${f.erro}`));
 }
