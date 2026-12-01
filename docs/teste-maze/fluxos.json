@@ -1,0 +1,45 @@
+{
+  "versao": 1,
+  "observacao": "Cada clique usa o rotulo exato de um hotspot em hotspots.json. T3 termina em 05-11 porque o front recarrega a mesma tela com a multa paga e nao existe um frame 'depois do pagamento'.",
+  "missoes": [
+    {
+      "id": "T1",
+      "nome": "Achar o livro Código Limpo e abrir a página dele",
+      "telaInicial": "05-01",
+      "telaSucesso": "05-06",
+      "cliques": [
+        { "tela": "05-01", "rotulo": "Menu lateral: Estante 3D", "destino": "05-14" },
+        { "tela": "05-14", "rotulo": "Livro: Código Limpo (estante)", "destino": "05-06" }
+      ]
+    },
+    {
+      "id": "T2",
+      "nome": "Escolher o cliente no seletor do topo e pedir Código Limpo emprestado",
+      "telaInicial": "06-02",
+      "telaSucesso": "06-04",
+      "cliques": [
+        { "tela": "06-02", "rotulo": "Navegando como", "destino": "05-06" },
+        { "tela": "05-06", "rotulo": "Emprestar", "destino": "06-04" }
+      ]
+    },
+    {
+      "id": "T3",
+      "nome": "Abrir Minhas multas e pagar a multa pendente",
+      "telaInicial": "05-13",
+      "telaSucesso": "05-11",
+      "cliques": [
+        { "tela": "05-13", "rotulo": "Menu lateral: Multas", "destino": "05-11" },
+        { "tela": "05-11", "rotulo": "Pagar multa", "destino": "05-11" }
+      ]
+    },
+    {
+      "id": "T4",
+      "nome": "Abrir Meus empréstimos e dizer qual empréstimo está atrasado",
+      "telaInicial": "05-13",
+      "telaSucesso": "05-09",
+      "cliques": [
+        { "tela": "05-13", "rotulo": "Meus empréstimos", "destino": "05-09" }
+      ]
+    }
+  ]
+}
