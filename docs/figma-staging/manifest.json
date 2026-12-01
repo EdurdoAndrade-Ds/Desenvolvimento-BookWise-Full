@@ -1074,67 +1074,67 @@
       "id": "11-01",
       "secao": "11 Antes vs. Depois",
       "nome": "Texto \"Disponível\"/\"Esgotado\" do card",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §4: 3,77:1 e 3,76:1 (falha) → 5,48:1 e 6,47:1. Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-01.png",
+      "html": "html/11-01.html",
+      "rota": "/",
+      "estado": "antes (código de 05271e3); depois = 05-02",
+      "notas": "INVENTARIO §4: 3,77:1 e 3,76:1 (falha) → 5,48:1 e 6,47:1. No código antigo a home só tinha a vitrine 3D (sem grade de cards com Disponível/Esgotado); o \"Antes\" é essa home. Par: \"Antes\" = 05271e3; \"Depois\" = 05-02."
     },
     {
       "id": "11-02",
       "secao": "11 Antes vs. Depois",
       "nome": "Selo \"Cancelada\"",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §4: 3,86:1 → 11,87:1. Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-02.png",
+      "html": "html/11-02.html",
+      "rota": "/my-purchases",
+      "estado": "antes (código de 05271e3); depois = 05-12",
+      "notas": "INVENTARIO §4: 3,86:1 → 11,87:1. Par: \"Antes\" = 05271e3; \"Depois\" = 05-12."
     },
     {
       "id": "11-03",
       "secao": "11 Antes vs. Depois",
       "nome": "Selo \"Pendente\" (multa e venda)",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §4: 4,51:1 → 6,37:1. Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-03.png",
+      "html": "html/11-03.html",
+      "rota": "/my-fines",
+      "estado": "antes (código de 05271e3); depois = 05-11",
+      "notas": "INVENTARIO §4: 4,51:1 → 6,37:1. Par: \"Antes\" = 05271e3; \"Depois\" = 05-11."
     },
     {
       "id": "11-04",
       "secao": "11 Antes vs. Depois",
       "nome": "Botão Comprar (emerald)",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §4: emerald-600 3,77:1 → emerald-700 5,48:1. Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-04.png",
+      "html": "html/11-04.html",
+      "rota": "/books/1",
+      "estado": "antes (código de 05271e3); depois = 05-06",
+      "notas": "INVENTARIO §4: emerald-600 3,77:1 → emerald-700 5,48:1. Par: \"Antes\" = 05271e3; \"Depois\" = 05-06."
     },
     {
       "id": "11-05",
       "secao": "11 Antes vs. Depois",
       "nome": "Alerta de reajuste global",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §3 e §4: texto âmbar sobre amber-50 passa a amber-900 (8,75:1). Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-05.png",
+      "html": "html/11-05.html",
+      "rota": "/adm/books",
+      "estado": "antes (código de 05271e3); depois = 06-21",
+      "notas": "INVENTARIO §3 e §4: texto âmbar sobre amber-50 passa a amber-900 (8,75:1). Par: \"Antes\" = 05271e3; \"Depois\" = 06-21."
     },
     {
       "id": "11-06",
       "secao": "11 Antes vs. Depois",
       "nome": "Selos de prazo do empréstimo",
-      "viewport": "—",
-      "png": null,
-      "html": null,
-      "rota": "—",
-      "estado": "depois = captura atual; antes não capturado",
-      "notas": "INVENTARIO §2: selo novo \"No prazo / Vence em / Atrasado há\". Par antes/depois só documentado em texto; o PNG do \"antes\" não foi gerado."
+      "viewport": "1440x900",
+      "png": "png/11-06.png",
+      "html": "html/11-06.html",
+      "rota": "/my-loans",
+      "estado": "antes (código de 05271e3); depois = 05-09",
+      "notas": "INVENTARIO §2: selo novo \"No prazo / Vence em / Atrasado há\". Par: \"Antes\" = 05271e3; \"Depois\" = 05-09."
     },
     {
       "id": "12-01",
@@ -1221,10 +1221,6 @@
     {
       "item": "Estado \"últimas unidades\" no catálogo",
       "motivo": "O card só distingue Disponível e Esgotado. A contagem baixa aparece no detalhe (05-07) e no admin."
-    },
-    {
-      "item": "Antes (PNG) da seção 11",
-      "motivo": "Exigiria subir versões antigas do código; fora do escopo (não se altera nem se compara código do app)."
     }
   ]
 }

@@ -133,12 +133,12 @@ Gerado de `tools/figma-staging/lib/screens.mjs` (`node tools/figma-staging/gen-d
 
 | id | seção do Figma | tela e estado | rota | viewport | como forçar o estado |
 |---|---|---|---|---|---|
-| 11-01 | 11 Antes vs. Depois | Texto "Disponível"/"Esgotado" do card: depois = captura atual; antes não capturado | — | — | Depois: tela 05-02. Antes: código anterior à branch docs/ux, sem captura (ver README). |
-| 11-02 | 11 Antes vs. Depois | Selo "Cancelada": depois = captura atual; antes não capturado | — | — | Depois: tela 05-12. Antes: código anterior à branch docs/ux, sem captura (ver README). |
-| 11-03 | 11 Antes vs. Depois | Selo "Pendente" (multa e venda): depois = captura atual; antes não capturado | — | — | Depois: tela 05-11. Antes: código anterior à branch docs/ux, sem captura (ver README). |
-| 11-04 | 11 Antes vs. Depois | Botão Comprar (emerald): depois = captura atual; antes não capturado | — | — | Depois: tela 05-06. Antes: código anterior à branch docs/ux, sem captura (ver README). |
-| 11-05 | 11 Antes vs. Depois | Alerta de reajuste global: depois = captura atual; antes não capturado | — | — | Depois: tela 06-21. Antes: código anterior à branch docs/ux, sem captura (ver README). |
-| 11-06 | 11 Antes vs. Depois | Selos de prazo do empréstimo: depois = captura atual; antes não capturado | — | — | Depois: tela 05-09. Antes: código anterior à branch docs/ux, sem captura (ver README). |
+| 11-01 | 11 Antes vs. Depois | Texto "Disponível"/"Esgotado" do card: antes (código de 05271e3); depois = 05-02 | `/` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 05-02. |
+| 11-02 | 11 Antes vs. Depois | Selo "Cancelada": antes (código de 05271e3); depois = 05-12 | `/my-purchases` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 05-12. |
+| 11-03 | 11 Antes vs. Depois | Selo "Pendente" (multa e venda): antes (código de 05271e3); depois = 05-11 | `/my-fines` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 05-11. |
+| 11-04 | 11 Antes vs. Depois | Botão Comprar (emerald): antes (código de 05271e3); depois = 05-06 | `/books/1` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 05-06. |
+| 11-05 | 11 Antes vs. Depois | Alerta de reajuste global: antes (código de 05271e3); depois = 06-21 | `/adm/books` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 06-21. |
+| 11-06 | 11 Antes vs. Depois | Selos de prazo do empréstimo: antes (código de 05271e3); depois = 05-09 | `/my-loans` | 1440x900 | Checkout de 05271e3 num worktree temporário, mesma rota, cliente e API simulada da tela 05-09. |
 
 ## 12 Protótipos e Handoff
 
@@ -165,4 +165,3 @@ Pedido no briefing e inexistente no front (nada foi inventado):
 | Meus pedidos com modal de cancelar | Minhas compras (05-12) não tem cancelamento; "Cancelar reserva" em Minhas reservas é direto, sem modal. O modal de cancelar existe só no admin (06-11, 06-15). |
 | Sessão expirada | Sem sessão nem token: http.ts não trata 401. Não há tela nem estado para forçar. |
 | Estado "últimas unidades" no catálogo | O card só distingue Disponível e Esgotado. A contagem baixa aparece no detalhe (05-07) e no admin. |
-| Antes (PNG) da seção 11 | Exigiria subir versões antigas do código; fora do escopo (não se altera nem se compara código do app). |

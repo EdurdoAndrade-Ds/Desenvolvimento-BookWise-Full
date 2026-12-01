@@ -36,7 +36,7 @@ O script sobe o Vite sozinho na porta 5199 com `VITE_API_URL` vazio e uma config
 
 ### Determinismo
 
-`verify.mjs` roda a captura duas vezes em pastas temporárias e compara o SHA-256 de cada PNG e HTML. Só passa se todos forem idênticos.
+`verify.mjs` roda a captura (telas atuais e as 6 "Antes") duas vezes em pastas temporárias e compara o SHA-256 de cada PNG e HTML. Só passa se todos forem idênticos.
 
 ### Aviso: nomes de arquivo só com diferença de caixa
 
@@ -54,7 +54,7 @@ O script sobe o Vite sozinho na porta 5199 com `VITE_API_URL` vazio e uma config
 1. **Tokens viram variáveis.** Use um plugin que importe JSON em variáveis (por exemplo Tokens Studio ou Variables Import) com `tokens.json`: crie coleções de cor (claro e escuro como modos), tipografia, espaçamento e raio. Sombras viram estilos de efeito. A razão de contraste de cada par está em `tokens.json` para conferência.
 2. **Fonte.** O app usa DM Sans (variável), não Inter. Instale DM Sans no Figma antes de importar.
 3. **`components.md` vira componentes.** Para cada componente, crie o componente-mestre com as variantes descritas (propriedades sugeridas na própria tabela). Componentes que o app não tem (Stepper, drawer de carrinho, modal de login) não devem ser desenhados a partir deste pacote.
-4. **`manifest.json` vira seções.** Crie uma página ou seção por valor de `secao` e um frame por entrada, no tamanho de `viewport` e com o nome `id nome (estado)`. Entradas com `png: null` são referências (seções 09, 11 e 12), sem frame de captura.
+4. **`manifest.json` vira seções.** Crie uma página ou seção por valor de `secao` e um frame por entrada, no tamanho de `viewport` e com o nome `id nome (estado)`. Entradas com `png: null` são referências (seções 09 e 12), sem frame de captura.
 5. **PNG como referência visual.** Coloque `png/<id>.png` dentro do frame correspondente, bloqueado, e redesenhe por cima com os componentes e variáveis. O PNG está em 2x: escale para 50% para casar com o tamanho do frame.
 6. **HTML.** Se preferir importar por plugin de HTML para Figma, use `html/<id>.html`: cada arquivo abre sozinho no navegador. Os canvases WebGL (vitrine e estante 3D) estão como imagem estática.
 7. **Protótipo.** Use `prototipo.json` para criar as conexões entre frames: `de` é o frame de origem, `gatilho` descreve o clique e `para` o frame de destino.
@@ -62,8 +62,9 @@ O script sobe o Vite sozinho na porta 5199 com `VITE_API_URL` vazio e uma config
 
 ## Limitações conhecidas
 
-- **Capas dos livros:** as capas vêm de `covers.openlibrary.org`, que fica bloqueado. As telas mostram o ícone de livro, que é o estado real de fallback do `BookCover`.
+- **Capas dos livros:** SVG local gerado por `tools/figma-staging/lib/covers.mjs` (cor e título por livro, determinístico). Cada livro das fixtures tem `coverUrl: /covers/<isbn>.svg`, servido pela API simulada; a URL pública do OpenLibrary também é respondida localmente. Nenhuma requisição sai da máquina. Nos HTMLs as capas estão embutidas como `data:`. São capas fictícias, não as reais.
 - **Fonte serif:** o `h1` do hero usa Playfair Display, carregada do Google Fonts (bloqueado). A captura usa o fallback serif do sistema.
-- **WebGL:** a vitrine 3D é desenhada por software (SwiftShader). Em outra máquina a imagem pode variar de forma sutil; o `verify.mjs` garante igualdade na mesma máquina.
+- **WebGL (vitrine e estante 3D):** desenhado por software (SwiftShader, flags em `lib/run-capture.mjs`), com o relógio simulado avançando os quadros. O `verify.mjs` garante igualdade na mesma máquina; em outra, a imagem pode variar de forma sutil. Cenas que continuam animando sozinhas (modal da capa 3D do livro, aberta pelo clique no canvas) não são capturadas e ficam registradas aqui em vez de forçadas.
+- **Seção 11 (Antes):** o "Antes" é o front do commit `05271e3`, compilado em um worktree git temporário (`lib/antes.mjs`) com a mesma API simulada; o worktree é removido ao final, mesmo se a captura falhar. `node tools/figma-staging/capture.mjs --antes` captura só essas 6 telas. O código antigo não tinha vários elementos do "Depois" (grade de cards, selo de prazo), então o "Antes" mostra a tela equivalente daquela época, como é.
 - **Estados de hover e foco** não são capturados.
 - Itens pedidos que o front não tem estão em `TELAS.md`, seção "Não foi possível capturar".
