@@ -11,6 +11,7 @@ Gerado a partir do front real (`frontend/`) e do inventário [`docs/ux/INVENTARI
 | `prototipo.json` | Ligações `de → gatilho → para` extraídas do código. |
 | `tokens.json` | Cores, tipografia, espaçamento, raios, sombras e razão de contraste de cada par texto/fundo. |
 | `components.md` | Componentes reais com props, variantes e arquivo-fonte. |
+| `hashes.json` | SHA-256 de cada PNG e HTML, gravado pelo `verify.mjs` (prova das duas rodadas idênticas). |
 | `png/` | Um PNG por tela, `deviceScaleFactor` 2 (desktop 1440x900, mobile 390x844). |
 | `html/` | Um HTML autocontido por tela (CSS e fonte inline, sem script nem rede). |
 
