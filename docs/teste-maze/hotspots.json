@@ -273,15 +273,6 @@
           "destino": null
         },
         {
-          "rotulo": "Livro: Fundação",
-          "tipo": "botão",
-          "x": 1312,
-          "y": 1186,
-          "largura": 160,
-          "altura": 252,
-          "destino": null
-        },
-        {
           "rotulo": "Ver livro",
           "tipo": "botão",
           "x": 272,
@@ -371,15 +362,6 @@
           "largura": 160,
           "altura": 252,
           "destino": null
-        },
-        {
-          "rotulo": "Livro: Domain-Driven Design",
-          "tipo": "botão",
-          "x": 1312,
-          "y": 1890,
-          "largura": 160,
-          "altura": 252,
-          "destino": "05-05"
         },
         {
           "rotulo": "Anterior",

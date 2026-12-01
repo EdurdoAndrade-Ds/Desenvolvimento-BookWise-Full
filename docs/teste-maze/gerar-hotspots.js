@@ -85,6 +85,7 @@ function rotuloDe(e) {
     for (const e of lista) {
       if (e.w < 4 || e.h < 4) continue;
       if (e.x >= pw || e.y >= ph) continue; // fora do quadro (itens escondidos do carrossel)
+      if (e.livro && e.x + e.w > 1304) continue; // card cortado pelo carrossel (area da pagina termina em x=1304)
       const aria = e.aria;
       const rotulo = rotuloDe({ ...e, aria, texto: e.texto });
       const rot = e.livro && e.tag === 'button' ? 'Livro: ' + e.livro : rotulo;
