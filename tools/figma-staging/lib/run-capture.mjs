@@ -7,7 +7,20 @@ import { loadFixtures } from './api-mock.mjs';
 import { capturaveis } from './screens.mjs';
 import { newScreenPage, saveScreen } from './capture-core.mjs';
 
-const GL_ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--use-gl=angle'];
+// WebGL por software (SwiftShader) + flags que tiram a variação de rasterização entre rodadas.
+const GL_ARGS = [
+  '--use-angle=swiftshader',
+  '--enable-unsafe-swiftshader',
+  '--ignore-gpu-blocklist',
+  '--use-gl=angle',
+  '--disable-gpu-rasterization',
+  '--disable-partial-raster',
+  '--disable-lcd-text',
+  '--disable-skia-runtime-opts',
+  '--font-render-hinting=none',
+  '--force-color-profile=srgb',
+  '--num-raster-threads=1',
+];
 
 export async function runCapture({ outDir, only = null, log = console.log }) {
   const { chromium } = loadPlaywright();
