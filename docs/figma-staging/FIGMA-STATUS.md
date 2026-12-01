@@ -25,7 +25,15 @@ Divergências conhecidas nas nativas: a vitrine 3D da home (05-01 a 05-04, 07-02
 
 77 telas das seções 05 a 08, mais 12 frames da seção 11 (6 pares: "Antes" de `05271e3` e "Depois" com o PNG da tela correspondente). Todos com nome `id nome (estado)`.
 
-Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado inventado) e 12 (4 quadros de handoff). As seções 01 a 03 têm só título e a nota "sem entrada no pacote: [X]".
+Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado inventado) e 12 (4 quadros de handoff). ## Seções 01 a 03 (Capa, UX Research, Arquitetura)
+
+Montadas com conteúdo real do repositório (`README.md`, `docs/ux/INVENTARIO.md`, `docs/ux/AUDITORIA.md`, `docs/ux/BookWise-UX.pptx`), sem inventar dado:
+
+- **01 Capa:** capa (nome, descrição do README, selos, stack, prévia com o PNG do catálogo 05-01) e índice das 12 seções. "Grupo: [X]".
+- **02 UX Research:** diagnóstico da auditoria (5 → 24 de 26 itens ok, 13 → 0 falhas de contraste, 32 prints, 11 → 19 testes) com certezas (regras de negócio), o que foi corrigido e pendências; perfis de uso (leitor e administrador, só o que o código mostra); jornadas de `prototipo.json`. **Problem Statement, personas com nome, entrevistas e teste de usuário não existem no pacote e ficam `[X]`.**
+- **03 Arquitetura:** sitemap com as 9 rotas do leitor e as 9 do back-office (INVENTARIO §1) e fluxos de navegação e de erro (INVENTARIO §7 e §6).
+
+Chamadas: 5 (criação das seções, upload da prévia, conferência visual e 2 de ajuste do sitemap). Total do BookWise: 22.
 
 ## Protótipo (Fase 4)
 
@@ -48,7 +56,8 @@ Seções só de texto: 09 (5 quadros de fluxo), 10 (4 quadros `[X]`, sem dado in
 | Fase 3 demais telas (1 criação + 2 `upload_assets`) | 3 |
 | Fase 4 protótipo | 1 |
 | Fase 5 conferência e ajustes | 6 |
-| Total | 17 |
+| Seções 01 a 03 | 5 |
+| Total | 22 |
 
 (Mais 10 chamadas de pré-voo e tentativas bloqueadas no arquivo do E-Commerce, contadas lá.)
 
